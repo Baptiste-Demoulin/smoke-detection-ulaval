@@ -218,3 +218,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Données volumineuses ---
+data/
+datasets/
+*.zip
+*.tar.gz
+
+# --- Modèles et sauvegardes d'entraînement ---
+*.pt
+*.pth
+*.onnx
+*.pkl
+checkpoints/
+models_saved/
+runs/
+
+# --- Environnements virtuels ---
+venv/
+.venv/
+env/
+
+# --- Jupyter / Mac ---
+.ipynb_checkpoints/
+.DS_Store
