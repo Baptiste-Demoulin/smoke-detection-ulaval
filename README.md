@@ -144,21 +144,35 @@ Constats :
 
 ### Comparaison des modèles (D-Fire, seed 42, un seul entraînement par modèle)
 
-| Modèle | Paramètres | Époques (arrêt) | s / époque | AP val (meilleure) | Test : P | R | F1 | AP | FN | FP |
+Mêmes données, mêmes splits, même seed. Les modèles pré-entraînés : lr 1e-3 (tête), 1e-4 (backbone), backbone gelé 1 époque, patience 4. Le CNN simple : lr 1e-3, 30 époques max, patience 6.
+
+**Test, seuil 0,5**
+
+| Modèle | Paramètres | Meilleure époque / arrêt | s / époque | AP val | Précision | Rappel | F1 | AP | FN | FP |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CNN simple (15 ép., sans pré-entraînement) | 0,39 M | 15 (non convergé) | ~100 (2 workers) | 0,764 | 0,776 | 0,797 | 0,786 | 0,836 | 422 | 480 |
-| **MobileNetV3** (ImageNet, lr backbone 1e-4, gel 1 ép.) | 4,20 M | 11 (arrêt anticipé, meilleure : 7) | ~70 (4 workers) | 0,944 | 0,935 | 0,933 | **0,934** | **0,976** | 140 | 134 |
-| ResNet50 | 23,5 M | à faire | | | | | | | | |
-| EfficientNet-B0 | 4,01 M | à faire | | | | | | | | |
-| CNN simple (30 ép.) | 0,39 M | à faire | | | | | | | | |
+| CNN simple (15 ép., non convergé) | 0,39 M | 15 / 15 | ~100 | 0,764 | 0,776 | 0,797 | 0,786 | 0,836 | 422 | 480 |
+| CNN simple (30 ép.) | 0,39 M | 23 / 29 | ~72 | 0,793 | 0,821 | 0,831 | 0,826 | 0,880 | 352 | 376 |
+| MobileNetV3 | 4,20 M | 7 / 11 | ~70 | 0,944 | 0,935 | 0,933 | 0,934 | 0,976 | 140 | 134 |
+| ResNet50 | 23,5 M | 5 / 9 | ~82 | 0,915 | 0,945 | 0,930 | 0,938 | 0,979 | 146 | 112 |
+| EfficientNet-B0 | 4,01 M | 8 / 12 | ~75 | 0,927 | 0,945 | 0,933 | 0,939 | 0,978 | 140 | 112 |
 
-Test au seuil 0,5. MobileNetV3 avec le seuil choisi sur la validation (0,12) : P 0,896, R 0,964, F1 0,929, FN 75, FP 233.
+**Test, seuil choisi sur la validation (maximise le F1 en validation)**
 
-Constats sur MobileNetV3 :
-- Le pré-entraînement ImageNet apporte un gain très net sur la baseline (F1 test 0,786 → 0,934). Dès l'époque 1, avec le backbone gelé, l'AP de validation (0,842) dépasse déjà la baseline finale (0,764).
-- **Surapprentissage visible** : la loss d'entraînement descend à 0,04 alors que la loss de validation remonte de 0,40 (époque 3) à 0,67 ; l'AP reste stable, donc le classement des images est bon mais les probabilités sont trop confiantes (d'où un seuil choisi à 0,12).
-- Comme pour la baseline, **la validation est plus difficile que le test** (AP 0,944 contre 0,976). Les valeurs absolues sur le test sont donc peut-être optimistes ; c'est la comparaison entre modèles, faite sur les mêmes données, qui compte.
-- Un seul entraînement par modèle : la validation est bruitée (AP de 0,91 à 0,94 d'une époque à l'autre). Des écarts de moins de 1 point d'AP entre modèles ne seront pas interprétables sans plusieurs seeds.
+| Modèle | Seuil | Précision | Rappel | F1 | FN | FP |
+|---|---|---|---|---|---|---|
+| CNN simple (30 ép.) | 0,38 | 0,763 | 0,904 | 0,828 | 199 | 583 |
+| MobileNetV3 | 0,12 | 0,896 | 0,964 | 0,929 | 75 | 233 |
+| ResNet50 | 0,20 | 0,910 | 0,961 | 0,935 | 81 | 197 |
+| EfficientNet-B0 | 0,02 | 0,842 | 0,980 | 0,906 | 41 | 383 |
+
+Constats :
+- **Le pré-entraînement ImageNet est ce qui compte** : +10 points d'AP et +11 points de F1 par rapport au CNN simple, même avec 30 époques pour ce dernier.
+- **Les trois modèles pré-entraînés sont à égalité** : AP test de 0,976 à 0,979 et F1 de 0,934 à 0,939. Avec un seul entraînement par modèle et une validation aussi bruitée, ces écarts ne sont pas interprétables. ResNet50 (23,5 M de paramètres) n'apporte rien de plus que MobileNetV3 ou EfficientNet-B0 (environ 4 M) : le bon compromis précision / taille est du côté des modèles légers.
+- **Les trois modèles pré-entraînés surapprennent vite** : meilleure époque entre 5 et 8, puis la loss de validation remonte (jusqu'à 0,93 pour ResNet50) alors que la loss d'entraînement tombe sous 0,05.
+- **Probabilités mal calibrées** : le seuil optimal en validation est très bas (0,02 à 0,20), et il se transpose de façon instable sur le test (EfficientNet-B0 à 0,02 : rappel 0,98 mais 383 fausses alertes). Le seuil et la calibration seront traités en Phase 8.
+- **Mêmes erreurs ?** MobileNetV3 et EfficientNet-B0 manquent exactement le même nombre de fumées (140), ResNet50 en manque 146. Il existe peut-être un noyau d'images difficiles ou mal étiquetées communes à tous les modèles : à vérifier en Phase 6 en recoupant les `test_predictions.csv`.
+- **Le test est plus facile que la validation pour tous les modèles** (par exemple AP 0,979 contre 0,915 pour ResNet50). Les valeurs absolues sur le test sont peut-être optimistes ; la comparaison entre modèles reste valable.
+- **Limites de cette comparaison :** une seule seed (les écarts de moins d'1 point ne sont pas fiables) ; les hyperparamètres ne sont pas réglés modèle par modèle ; patience 6 pour le CNN simple contre 4 pour les autres.
 
 ---
 
@@ -223,7 +237,7 @@ Constats sur MobileNetV3 :
 - ✅ Implémenter un CNN simple dans `src/models.py` (0,39 M paramètres)
 - ✅ Boucle d'entraînement dans `src/train.py` (loss, AdamW, scheduler cosinus, précision mixte, early stopping, meilleur checkpoint)
 - ✅ Journalisation des métriques (`history.csv`, `metrics.json`, `test_predictions.csv`)
-- ✅ Entraîner et évaluer la baseline → **référence à battre : AP test 0,836, F1 test 0,786** (voir [Avancement et résultats](#avancement-et-résultats))
+- ✅ Entraîner et évaluer la baseline → **référence à battre : AP test 0,880, F1 test 0,826** (30 époques ; 15 époques : 0,836 / 0,786) (voir [Avancement et résultats](#avancement-et-résultats))
 - ⬜ *(Optionnel, plus utile : le code est déjà validé de bout en bout sur D-Fire)* Prototypage sur Kaggle smoke / no smoke
 
 ### Phase 4 — Transfert d'apprentissage : modèles comparés
@@ -233,11 +247,12 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 > ViT / Swin **abandonnés** (recommandation de la prof : entraînement trop gourmand en GPU, > 24 Go de VRAM). La comparaison des 4 réseaux plus légers suffit.
 
 - ✅ **MobileNetV3** (léger, déploiement embarqué) : AP test 0,976, F1 test 0,934 (voir [Avancement et résultats](#avancement-et-résultats))
-- ⬜ **ResNet50** (référence classique)
-- ⬜ **EfficientNet-B0 / B3** (compromis précision / taille)
+- ✅ **ResNet50** (référence classique) : AP test 0,979, F1 test 0,938
+- ✅ **EfficientNet-B0** (compromis précision / taille) : AP test 0,978, F1 test 0,939
+- ⬜ *(Optionnel)* **EfficientNet-B3**
 - 🟡 Stratégie de fine-tuning : learning rate différencié (`--lr-backbone`) et gel initial (`--freeze-epochs`) implémentés ; dégel progressif par couches à décider
 - ⬜ Petite recherche d'hyperparamètres (learning rate, batch size, augmentation), identique pour tous les modèles
-- ⬜ Mesurer taille du modèle, nombre de paramètres et temps d'inférence de chaque modèle
+- 🟡 Mesurer taille, nombre de paramètres et temps d'inférence de chaque modèle (paramètres ✅ ; temps d'inférence ⬜)
 
 ### Phase 5 — Évaluation et protocole équitable
 
@@ -246,7 +261,7 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 - ✅ Matrice de confusion
 - ✅ Courbe précision-rappel (et AP)
 - ⬜ Plusieurs seeds et moyenne ± écart-type pour juger si les écarts entre modèles sont significatifs
-- ⬜ Tableau comparatif final des modèles (performance, taille, vitesse)
+- 🟡 Tableau comparatif des modèles (première version dans [Avancement et résultats](#avancement-et-résultats) ; manquent les seeds multiples et la vitesse d'inférence)
 
 ### Phase 6 — Analyse des erreurs et explicabilité
 
