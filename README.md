@@ -28,6 +28,7 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
   - [Phase 10 — Livrables](#phase-10--livrables)
 - [Structure du dépôt](#structure-du-dépôt)
 - [Installation](#installation)
+- [Travail sur Kaggle](#travail-sur-kaggle)
 
 ---
 
@@ -50,9 +51,9 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 | 0 | Mise en place du projet | 🟡 |
 | 1 | Collecte et audit des données | 🟡 |
 | 2 | Prétraitement et pipeline de données | 🟡 |
-| 3 | Baseline (CNN simple) | ⬜ |
+| 3 | Baseline (CNN simple) | ✅ |
 | 4 | Transfert d'apprentissage : modèles comparés | ⬜ |
-| 5 | Évaluation et protocole équitable | ⬜ |
+| 5 | Évaluation et protocole équitable | 🟡 |
 | 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ⬜ |
 | 7 | Détection précoce sur séquences (FIgLib) | ⬜ |
 | 8 | Réduction des fausses alertes | ⬜ |
@@ -122,6 +123,25 @@ Remarques :
 
 Colonnes de `data/metadata.csv` : `image_path`, `source`, `index`, `has_smoke`, `has_fire`, `official_split`, `split`, `label` (1 = fumée).
 
+### Baseline : CNN simple (0,39 M paramètres, 224x224, sans poids pré-entraînés)
+
+Entraînement sur Kaggle (GPU Tesla T4), 15 époques, lr 1e-3, seed 42, environ 100 s par époque (première époque : 373 s, lecture à froid des images).
+
+| Évaluation | Seuil | Précision | Rappel | F1 | AP | TN | FP | FN | TP |
+|---|---|---|---|---|---|---|---|---|---|
+| Validation (meilleure époque, 15) | 0,50 | 0,757 | 0,659 | 0,704 | 0,764 | | | | |
+| **Test** | 0,50 | 0,776 | 0,797 | **0,786** | **0,836** | 1 745 | 480 | 422 | 1 659 |
+| Test, seuil choisi sur la validation | 0,27 | 0,636 | 0,943 | 0,760 | 0,836 | 1 104 | 1 121 | 119 | 1 962 |
+
+Constats :
+- Le modèle apprend, mais **n'a pas convergé** : à l'époque 15 la loss d'entraînement et l'AP de validation progressent encore, et l'arrêt anticipé n'a pas joué.
+- La validation fluctue beaucoup d'une époque à l'autre (F1 de 0,55 à 0,74) et reste plus basse que le test (AP 0,764 contre 0,836). Les deux ensembles ne sont pas directement comparables (la validation est tirée du train par tranches, le test est le split officiel).
+- **Le seuil choisi sur la validation (0,27) se transpose mal au test** : il fait gagner du rappel (0,80 à 0,94) mais au prix de nombreuses fausses alertes (480 à 1 121). Le réglage du seuil sera traité proprement en Phase 8.
+- 422 fumées manquées (FN) au seuil 0,5 : c'est l'erreur la plus coûteuse pour l'application.
+- Le temps par époque est dominé par le chargement des images (2 workers) et non par le GPU.
+
+---
+
 ### Limites connues
 
 - D-Fire ne permet pas de tester sur des **caméras jamais vues** (pas d'identifiant de caméra) : cette exigence sera traitée avec FIgLib (Phase 9).
@@ -137,6 +157,7 @@ Colonnes de `data/metadata.csv` : `image_path`, `source`, `index`, `has_smoke`, 
 - ✅ `requirements.txt` initial (torch, torchvision, scikit-learn, pandas, grad-cam…)
 - ✅ Squelette de `src/` (`data.py`, `models.py`, `train.py`, `evaluate.py`)
 - ✅ Environnement virtuel `.venv` créé et dépendances installées
+- ✅ Workflow Kaggle en place : dataset privé `dfire-320` partagé, dépôt cloné via un secret `GITHUB_TOKEN` (voir [Travail sur Kaggle](#travail-sur-kaggle))
 - ✅ Script d'audit D-Fire `src/audit_dfire.py`
 - ✅ Script d'indexation D-Fire `src/prepare_dfire.py` (génère `data/metadata.csv` avec les splits train / val / test)
 - ⬜ Documenter l'environnement (version Python, GPU/CPU, instructions d'installation)
@@ -171,19 +192,19 @@ Colonnes de `data/metadata.csv` : `image_path`, `source`, `index`, `has_smoke`, 
   - ✅ Splits figés dans `data/metadata.csv`
   - ⬜ Découpage par caméra / séquence pour FIgLib (la caméra est dans le nom de séquence)
 - 🟡 Nettoyage des données (D-Fire : rien à retirer ; autres jeux de données à faire)
-- ⬜ Redimensionnement et normalisation (moyenne / écart-type ImageNet)
-- ⬜ Augmentation de données (flip, variations de luminosité / contraste, recadrage, flou léger) appliquée au train uniquement
-- ⬜ `src/data.py` : `Dataset` et `DataLoader` PyTorch lisant `metadata.csv`
-- ⬜ Gestion du déséquilibre de classes (pondération de la loss ou échantillonnage)
-- ⬜ Tests rapides du pipeline (visualisation d'un batch, vérification des tailles et labels)
+- ✅ Redimensionnement (`src/resize_dfire.py`, petit côté = 320 px, archive pour Kaggle) et normalisation ImageNet
+- ✅ Augmentation de données (recadrage, flip, luminosité / contraste, flou léger) appliquée au train uniquement
+- ✅ `src/data.py` : `Dataset` et `DataLoader` PyTorch lisant `metadata.csv`
+- ✅ Gestion du déséquilibre de classes (`pos_weight` ≈ 1,05 : classes quasi équilibrées)
+- 🟡 Tests rapides du pipeline (tailles et labels vérifiés ; visualisation d'un batch augmenté à faire)
 
 ### Phase 3 — Baseline (CNN simple)
 
-- ⬜ Implémenter un CNN simple dans `src/models.py`
-- ⬜ Boucle d'entraînement dans `src/train.py` (loss, optimiseur, scheduler, early stopping, sauvegarde du meilleur checkpoint)
-- ⬜ Journalisation des métriques (CSV, TensorBoard ou Weights & Biases)
-- ⬜ Entraîner et évaluer la baseline → **résultat de référence à battre**
-- ⬜ Prototypage rapide sur Kaggle smoke / no smoke pour valider le code de bout en bout
+- ✅ Implémenter un CNN simple dans `src/models.py` (0,39 M paramètres)
+- ✅ Boucle d'entraînement dans `src/train.py` (loss, AdamW, scheduler cosinus, précision mixte, early stopping, meilleur checkpoint)
+- ✅ Journalisation des métriques (`history.csv`, `metrics.json`, `test_predictions.csv`)
+- ✅ Entraîner et évaluer la baseline → **référence à battre : AP test 0,836, F1 test 0,786** (voir [Avancement et résultats](#avancement-et-résultats))
+- ⬜ *(Optionnel, plus utile : le code est déjà validé de bout en bout sur D-Fire)* Prototypage sur Kaggle smoke / no smoke
 
 ### Phase 4 — Transfert d'apprentissage : modèles comparés
 
@@ -194,16 +215,16 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 - ⬜ **MobileNetV3** (léger, déploiement embarqué)
 - ⬜ **ResNet50** (référence classique)
 - ⬜ **EfficientNet-B0 / B3** (compromis précision / taille)
-- ⬜ Stratégie de fine-tuning (nombre de couches dégelées, learning rate différencié)
+- 🟡 Stratégie de fine-tuning : learning rate différencié (`--lr-backbone`) et gel initial (`--freeze-epochs`) implémentés ; dégel progressif par couches à décider
 - ⬜ Petite recherche d'hyperparamètres (learning rate, batch size, augmentation), identique pour tous les modèles
 - ⬜ Mesurer taille du modèle, nombre de paramètres et temps d'inférence de chaque modèle
 
 ### Phase 5 — Évaluation et protocole équitable
 
 - ⬜ Même données, mêmes splits, mêmes seeds et même protocole pour tous les modèles
-- ⬜ Métriques dans `src/evaluate.py` : précision, rappel, F1-score
-- ⬜ Matrice de confusion
-- ⬜ Courbe précision-rappel (et AUC-PR)
+- ✅ Métriques dans `src/evaluate.py` : précision, rappel, F1-score, AP, AUC
+- ✅ Matrice de confusion
+- ✅ Courbe précision-rappel (et AP)
 - ⬜ Plusieurs seeds et moyenne ± écart-type pour juger si les écarts entre modèles sont significatifs
 - ⬜ Tableau comparatif final des modèles (performance, taille, vitesse)
 
@@ -280,5 +301,26 @@ python -m src.audit_dfire      # audit du jeu de données
 python -m src.prepare_dfire    # génère data/metadata.csv
 ```
 
-## Username sur kaggle (j'ai créé un kaggle il me faut vos users name)
-- Anto : antoninbiernacki
+## Travail sur Kaggle
+
+Le code est sur GitHub (dépôt privé), les données sont dans un **dataset Kaggle privé** (`dfire-320`, créé par `python -m src.resize_dfire`, partagé avec l'équipe). Chacun entraîne sur son propre quota de GPU.
+
+Réglages du notebook : **Accelerator** = GPU, **Internet** = On, dataset `dfire-320` ajouté en entrée, secret `GITHUB_TOKEN` activé (token GitHub en lecture seule pour ce dépôt, fourni par le propriétaire ; ne jamais l'écrire dans le code ni dans un commit).
+
+1. **Vérifier GPU et données** : `torch.cuda.is_available()`, lecture de `metadata.csv`.
+2. **Cloner le dépôt** avec le token (secret), en supprimant d'abord l'ancien dossier pour récupérer la dernière version.
+3. `%cd /kaggle/working/smoke-detection-ulaval`
+4. **Entraîner** (la racine des données dépend du nom d'utilisateur Kaggle) :
+
+```bash
+# baseline
+python -u -m src.train --root /kaggle/input/datasets/<utilisateur>/dfire-320 --model simple_cnn --out /kaggle/working/results
+
+# modèle pré-entraîné (poids ImageNet : lr plus faible pour le backbone, gelé pendant 1 époque)
+python -u -m src.train --root /kaggle/input/datasets/<utilisateur>/dfire-320 --model resnet50 \
+       --lr 1e-3 --lr-backbone 1e-4 --freeze-epochs 1 --out /kaggle/working/results
+```
+
+Modèles disponibles : `simple_cnn`, `mobilenet_v3`, `resnet50`, `efficientnet_b0`, `efficientnet_b3`.
+
+5. Résultats dans `/kaggle/working/results/<modèle>_seed<seed>/`. Ils **disparaissent à la fin de la session** : utiliser **Save Version → Save & Run All (Commit)** pour les conserver dans l'onglet Output, et recopier les `metrics.json` dans le dépôt (`results/`).
