@@ -1,2 +1,284 @@
 # smoke-detection-ulaval
-Détection de fumées de feux de forêt - Projet ML
+
+Détection précoce des fumées de feux de forêt par apprentissage automatique — Projet ML.
+
+**Problématique :** comment détecter automatiquement et rapidement les fumées de feux de forêt à partir d'images de caméras de surveillance, afin de faciliter une intervention précoce ?
+
+**Principe :** image de caméra → réseau de neurones (« fumée » / « pas de fumée ») → alerte sur les situations à risque.
+
+---
+
+## Sommaire
+
+- [Légende de suivi](#légende-de-suivi)
+- [Vue d'ensemble](#vue-densemble)
+- [Jeux de données et liens](#jeux-de-données-et-liens)
+- [Avancement et résultats](#avancement-et-résultats)
+- [Roadmap détaillée](#roadmap-détaillée)
+  - [Phase 0 — Mise en place du projet](#phase-0--mise-en-place-du-projet)
+  - [Phase 1 — Collecte et audit des données](#phase-1--collecte-et-audit-des-données)
+  - [Phase 2 — Prétraitement et pipeline de données](#phase-2--prétraitement-et-pipeline-de-données)
+  - [Phase 3 — Baseline (CNN simple)](#phase-3--baseline-cnn-simple)
+  - [Phase 4 — Transfert d'apprentissage : modèles comparés](#phase-4--transfert-dapprentissage--modèles-comparés)
+  - [Phase 5 — Évaluation et protocole équitable](#phase-5--évaluation-et-protocole-équitable)
+  - [Phase 6 — Analyse des erreurs et explicabilité](#phase-6--analyse-des-erreurs-et-explicabilité)
+  - [Phase 7 — Détection précoce sur séquences (FIgLib)](#phase-7--détection-précoce-sur-séquences-figlib)
+  - [Phase 8 — Réduction des fausses alertes](#phase-8--réduction-des-fausses-alertes)
+  - [Phase 9 — Robustesse (caméras jamais vues)](#phase-9--robustesse-caméras-jamais-vues)
+  - [Phase 10 — Livrables](#phase-10--livrables)
+- [Structure du dépôt](#structure-du-dépôt)
+- [Installation](#installation)
+
+---
+
+## Légende de suivi
+
+| Symbole | Statut |
+|---|---|
+| ⬜ | Pas fait |
+| 🟡 | En cours |
+| ✅ | Fait |
+
+> Pour changer un statut, remplacer simplement le symbole en début de ligne.
+
+---
+
+## Vue d'ensemble
+
+| Phase | Titre | Statut |
+|---|---|---|
+| 0 | Mise en place du projet | 🟡 |
+| 1 | Collecte et audit des données | 🟡 |
+| 2 | Prétraitement et pipeline de données | 🟡 |
+| 3 | Baseline (CNN simple) | ⬜ |
+| 4 | Transfert d'apprentissage : modèles comparés | ⬜ |
+| 5 | Évaluation et protocole équitable | ⬜ |
+| 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ⬜ |
+| 7 | Détection précoce sur séquences (FIgLib) | ⬜ |
+| 8 | Réduction des fausses alertes | ⬜ |
+| 9 | Robustesse (caméras jamais vues) | ⬜ |
+| 10 | Livrables : rapport, présentation, reproductibilité | ⬜ |
+
+---
+
+## Jeux de données et liens
+
+| Jeu de données | Contenu | Usage | Lien | Licence vérifiée |
+|---|---|---|---|---|
+| **D-Fire** | 21 527 images (feu seul 1 164, fumée seule 5 867, feu + fumée 4 658, **aucun 9 838**), annotations YOLO | Entraînement principal | [github.com/gaiasd/DFireDataset](https://github.com/gaiasd/DFireDataset) · [page du projet](https://gaiasd.github.io/DFireDataset) | ⬜ (aucune licence indiquée sur la page du projet) |
+| **FIgLib (HPWREN)** | Séquences de caméras fixes, ±40 min autour de l'éclosion, plus de 100 Go au total | Détection précoce, délai de détection | [Page FIgLib](https://www.hpwren.ucsd.edu/FIgLib/) · [Données](https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/index.html) · [Archives .tgz](https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/Tar/index.html) · [Labels (boîtes englobantes, CSV)](https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/Miscellaneous/Labels/HPWREN-BB/CSV/index.html) | ⬜ ([conditions d'utilisation HPWREN](https://www.hpwren.ucsd.edu/cc.html) : citer https://www.hpwren.ucsd.edu/) |
+| **Kaggle (prototypage)** | Jeux simples déjà classés — voir remarque ci-dessous | Prototypage rapide | [Wildfire Detection Image Data](https://www.kaggle.com/datasets/brsdincer/wildfire-detection-image-data) · [Fire and Smoke Dataset](https://www.kaggle.com/datasets/dataclusterlabs/fire-and-smoke-dataset) | ⬜ |
+
+Remarques :
+
+- **D-Fire :** la catégorie « aucun » (9 838 images) contient des objets pouvant être confondus avec du feu ou de la fumée, ce qui est utile comme négatifs difficiles. Les liens de téléchargement des archives se trouvent sur la page GitHub. Ids de classe vérifiés : **0 = fumée, 1 = feu**.
+- **FIgLib :** le jeu complet dépasse 100 Go. On travaillera sur un **sous-ensemble** de séquences (téléchargement séquence par séquence ou via les archives `.tgz`). Le nom de chaque séquence suit le format `YYYYMMDD_nomfeu_caméra`, et le nom de chaque image donne le décalage en secondes par rapport à l'apparition visible du panache (`+00000` = apparition), ce qui permet de calculer le délai de détection. Pour les négatifs d'évaluation, on utilisera les images d'avant l'éclosion.
+- **Kaggle :** je n'ai pas pu confirmer de jeu « smoke / no smoke » précis. Les deux jeux listés sont des candidats (le premier est binaire feu / pas feu, environ 1 900 images) à confirmer avant usage. À remplacer par le bon lien si l'équipe en a déjà un.
+
+---
+
+## Avancement et résultats
+
+### D-Fire : audit (`python -m src.audit_dfire`)
+
+| Catégorie | Images | Part |
+|---|---|---|
+| Aucun (ni feu ni fumée) | 9 838 | 45,7 % |
+| Fumée seule | 5 867 | 27,3 % |
+| Fumée + feu | 4 658 | 21,6 % |
+| Feu seul | 1 164 | 5,4 % |
+| **Total** | **21 527** | |
+
+- Dossiers : `D-Fire/train/images` (17 221) et `D-Fire/test/images` (4 306), chaque image a un fichier label.
+- 0 image corrompue, 0 doublon exact.
+- Résolutions très variées (3 366 tailles différentes ; 1280x720 : 9 167, 640x360 : 4 132, 480x360 : 748…) → redimensionnement obligatoire.
+- Trois sources identifiables par le préfixe du nom de fichier : `WEB`, `AoF`, `PublicDataset`.
+
+### D-Fire : constats importants pour le découpage
+
+- **Pas d'information de caméra.** Le dossier `splits/` contient `dfire_train.txt` / `dfire_test.txt` (le split officiel 80 / 20) et des listes de vidéos (`video_test.txt`, `video_valid.txt`) qui ne correspondent pas aux images.
+- **Le split officiel est propre :** pour chaque source, les numéros d'images du test forment un bloc contigu à la suite de ceux du train (`WEB` 0–9442 / 9443–11806, `AoF` 0–6722 / 6723–8383, `PublicDataset` 0–1054 / 1055–1335).
+- **Images voisines quasi identiques dans `AoF`** (séquences vidéo) → un tirage aléatoire de la validation créerait une fuite.
+- **Les numéros sont triés par catégorie** : prendre la fin de chaque source donnait une validation à 93,8 % de fumée (essai abandonné).
+
+### Découpage retenu (`python -m src.prepare_dfire` → `data/metadata.csv`)
+
+- **test :** split officiel de D-Fire (4 306 images).
+- **val :** ≈ 15 % du train, en tranches contiguës de 100 images tirées au hasard par source, avec 10 images tampon retirées de chaque côté.
+- **train :** le reste.
+- Le tirage (seed) est choisi parmi 200 pour équilibrer la proportion de fumée entre train et val (uniquement avec les labels).
+
+| Split | Sans fumée (0) | Fumée (1) | Total | % fumée |
+|---|---|---|---|---|
+| train | 7 233 | 6 918 | 14 151 | 48,9 % |
+| val | 1 329 | 1 271 | 2 600 | 48,9 % |
+| test | 2 225 | 2 081 | 4 306 | 48,3 % |
+
+| Split | AoF | PublicDataset | WEB |
+|---|---|---|---|
+| train | 5 563 | 815 | 7 773 |
+| val | 1 000 | 200 | 1 400 |
+| test | 1 661 | 281 | 2 364 |
+
+Colonnes de `data/metadata.csv` : `image_path`, `source`, `index`, `has_smoke`, `has_fire`, `official_split`, `split`, `label` (1 = fumée).
+
+### Limites connues
+
+- D-Fire ne permet pas de tester sur des **caméras jamais vues** (pas d'identifiant de caméra) : cette exigence sera traitée avec FIgLib (Phase 9).
+- 470 images du train (≈ 2,7 %) ont été retirées comme tampon autour des tranches de validation.
+
+---
+
+## Roadmap détaillée
+
+### Phase 0 — Mise en place du projet
+
+- ✅ Création du dépôt Git et du `.gitignore` (données, checkpoints exclus)
+- ✅ `requirements.txt` initial (torch, torchvision, scikit-learn, pandas, grad-cam…)
+- ✅ Squelette de `src/` (`data.py`, `models.py`, `train.py`, `evaluate.py`)
+- ✅ Environnement virtuel `.venv` créé et dépendances installées
+- ✅ Script d'audit D-Fire `src/audit_dfire.py`
+- ✅ Script d'indexation D-Fire `src/prepare_dfire.py` (génère `data/metadata.csv` avec les splits train / val / test)
+- ⬜ Documenter l'environnement (version Python, GPU/CPU, instructions d'installation)
+- ⬜ Définir la structure finale du dépôt (`data/`, `notebooks/`, `configs/`, `results/`, `reports/`)
+- ⬜ Fixer les graines aléatoires (seed) et centraliser la configuration (fichier `config` ou YAML)
+
+### Phase 1 — Collecte et audit des données
+
+- 🟡 **D-Fire** (21 527 images feu/fumée annotées — entraînement principal)
+  - ✅ Télécharger et placer dans `data/raw/dfire_full/`
+  - ✅ Vérifier la correspondance exacte des classes (**0 = fumée, 1 = feu**)
+  - ⬜ Vérifier la licence
+  - ✅ Statistiques : nombre d'images, répartition fumée / pas de fumée, résolutions, doublons (voir [Avancement et résultats](#avancement-et-résultats))
+- ⬜ **Kaggle smoke / no smoke** (prototypage rapide)
+  - ⬜ Télécharger, vérifier la licence et la qualité des labels
+- ⬜ **FIgLib (HPWREN)** (séquences de caméras fixes avec heure d'éclosion)
+  - ⬜ Télécharger, vérifier la licence
+  - ⬜ Extraire les métadonnées : caméra, séquence, heure d'éclosion
+- ⬜ **Négatifs difficiles** (nuages, brume, poussière, soleil bas)
+  - ⬜ Identifier / collecter des sources d'images de ce type
+  - ⬜ Les étiqueter ou les taguer pour pouvoir les évaluer séparément
+- 🟡 Contrôle qualité
+  - ✅ D-Fire : 0 image corrompue, 0 doublon exact
+  - ⬜ Quasi-doublons (images voisines très semblables), labels douteux, autres jeux de données
+- ⬜ Rédiger un tableau récapitulatif des jeux de données et licences (dans `docs/` ou ce README)
+
+### Phase 2 — Prétraitement et pipeline de données
+
+- ✅ **Découpage train / val / test sans fuite (D-Fire)**
+  - ✅ Pas d'information de caméra dans D-Fire → découpage par blocs de numéros d'images contigus (voir [Avancement et résultats](#avancement-et-résultats))
+  - ✅ Test = split officiel de D-Fire ; validation = tranches contiguës de 100 images avec images tampon
+  - ✅ Splits figés dans `data/metadata.csv`
+  - ⬜ Découpage par caméra / séquence pour FIgLib (la caméra est dans le nom de séquence)
+- 🟡 Nettoyage des données (D-Fire : rien à retirer ; autres jeux de données à faire)
+- ⬜ Redimensionnement et normalisation (moyenne / écart-type ImageNet)
+- ⬜ Augmentation de données (flip, variations de luminosité / contraste, recadrage, flou léger) appliquée au train uniquement
+- ⬜ `src/data.py` : `Dataset` et `DataLoader` PyTorch lisant `metadata.csv`
+- ⬜ Gestion du déséquilibre de classes (pondération de la loss ou échantillonnage)
+- ⬜ Tests rapides du pipeline (visualisation d'un batch, vérification des tailles et labels)
+
+### Phase 3 — Baseline (CNN simple)
+
+- ⬜ Implémenter un CNN simple dans `src/models.py`
+- ⬜ Boucle d'entraînement dans `src/train.py` (loss, optimiseur, scheduler, early stopping, sauvegarde du meilleur checkpoint)
+- ⬜ Journalisation des métriques (CSV, TensorBoard ou Weights & Biases)
+- ⬜ Entraîner et évaluer la baseline → **résultat de référence à battre**
+- ⬜ Prototypage rapide sur Kaggle smoke / no smoke pour valider le code de bout en bout
+
+### Phase 4 — Transfert d'apprentissage : modèles comparés
+
+Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif des dernières couches).
+
+> ViT / Swin **abandonnés** (recommandation de la prof : entraînement trop gourmand en GPU, > 24 Go de VRAM). La comparaison des 4 réseaux plus légers suffit.
+
+- ⬜ **MobileNetV3** (léger, déploiement embarqué)
+- ⬜ **ResNet50** (référence classique)
+- ⬜ **EfficientNet-B0 / B3** (compromis précision / taille)
+- ⬜ Stratégie de fine-tuning (nombre de couches dégelées, learning rate différencié)
+- ⬜ Petite recherche d'hyperparamètres (learning rate, batch size, augmentation), identique pour tous les modèles
+- ⬜ Mesurer taille du modèle, nombre de paramètres et temps d'inférence de chaque modèle
+
+### Phase 5 — Évaluation et protocole équitable
+
+- ⬜ Même données, mêmes splits, mêmes seeds et même protocole pour tous les modèles
+- ⬜ Métriques dans `src/evaluate.py` : précision, rappel, F1-score
+- ⬜ Matrice de confusion
+- ⬜ Courbe précision-rappel (et AUC-PR)
+- ⬜ Plusieurs seeds et moyenne ± écart-type pour juger si les écarts entre modèles sont significatifs
+- ⬜ Tableau comparatif final des modèles (performance, taille, vitesse)
+
+### Phase 6 — Analyse des erreurs et explicabilité
+
+- ⬜ Analyse des faux positifs et faux négatifs (galerie d'exemples classés par type d'erreur)
+- ⬜ Performances séparées sur les négatifs difficiles (nuages, brume, poussière, soleil bas)
+- ⬜ **Grad-CAM** sur les modèles principaux
+  - ⬜ Vérifier que le modèle regarde bien la fumée et non le contexte (ciel, horizon, caméra…)
+  - ⬜ Identifier d'éventuels biais ou raccourcis appris
+- ⬜ Corrections éventuelles (nouvelles augmentations, ajout de négatifs difficiles) puis ré-entraînement
+
+### Phase 7 — Détection précoce sur séquences (FIgLib)
+
+- ⬜ Définir le protocole : à partir de l'heure d'éclosion, appliquer le modèle image par image sur la séquence
+- ⬜ Mesurer le **délai de détection** (temps entre l'éclosion et la première alerte)
+- ⬜ Estimer la **plus petite fumée repérable** (taille / proportion de l'image)
+- ⬜ Comparer les modèles sur ces métriques de précocité
+- ⬜ Visualiser quelques séquences (score du modèle au cours du temps)
+
+### Phase 8 — Réduction des fausses alertes
+
+- ⬜ Réglage du seuil de décision (compromis précision / rappel via la courbe PR)
+- ⬜ **Règle de persistance** : alerte après N images positives consécutives
+- ⬜ Étudier l'effet de N sur le nombre de fausses alertes **et** sur le délai de détection
+- ⬜ Mesurer le taux de fausses alertes (par jour / par caméra) sur des séquences sans feu
+
+### Phase 9 — Robustesse (caméras jamais vues)
+
+- ⬜ Test sur des caméras / sites absents de l'entraînement
+- ⬜ Mesurer la dégradation de performance par rapport au test classique
+- ⬜ Test inter-jeux de données (ex. entraîner sur D-Fire, tester sur FIgLib)
+- ⬜ Discuter des limites (conditions météo, heure de la journée, qualité de caméra)
+
+### Phase 10 — Livrables
+
+- ⬜ Nettoyage du code, docstrings, scripts reproductibles (`python -m src.train --config ...`)
+- ⬜ README final : installation, utilisation, résultats
+- ⬜ Figures et tableaux finaux (comparaison, PR, Grad-CAM, délais de détection)
+- ⬜ Rapport écrit (contexte, méthode, résultats, discussion, limites)
+- ⬜ Présentation / soutenance
+- ⬜ *(Bonus)* Démo : script ou petite application qui prend une image ou une vidéo et affiche l'alerte
+
+---
+
+## Structure du dépôt
+
+```
+smoke-detection-ulaval/
+├── README.md
+├── requirements.txt
+├── src/
+│   ├── audit_dfire.py     # Audit de D-Fire (classes, résolutions, doublons…)
+│   ├── prepare_dfire.py   # Indexation de D-Fire + splits → data/metadata.csv
+│   ├── data.py            # Dataset / DataLoader
+│   ├── models.py          # Définition des modèles
+│   ├── train.py           # Entraînement
+│   └── evaluate.py        # Métriques et évaluation
+└── data/                  # (ignoré par git) données brutes, metadata.csv, audits
+```
+
+## Installation
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Puis, après avoir placé D-Fire dans `data/raw/dfire_full/` :
+
+```bash
+python -m src.audit_dfire      # audit du jeu de données
+python -m src.prepare_dfire    # génère data/metadata.csv
+```
+
+## Username sur kaggle (j'ai créé un kaggle il me faut vos users name)
+- Anto : antoninbiernacki
