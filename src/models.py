@@ -42,3 +42,20 @@ def build_model(name, pretrained=True):
 
 def count_params(model):
     return sum(p.numel() for p in model.parameters())
+
+
+def get_head(model):
+    """Dernière couche (nouvelle, entraînée from scratch) : le reste est le « backbone »."""
+    if isinstance(model, SimpleCNN):
+        return model.head[-1]
+    if hasattr(model, "fc"):          # ResNet
+        return model.fc
+    return model.classifier[-1]       # MobileNetV3, EfficientNet
+
+
+def split_params(model):
+    """(paramètres du backbone, paramètres de la tête)."""
+    head_ids = {id(p) for p in get_head(model).parameters()}
+    backbone = [p for p in model.parameters() if id(p) not in head_ids]
+    head = [p for p in model.parameters() if id(p) in head_ids]
+    return backbone, head

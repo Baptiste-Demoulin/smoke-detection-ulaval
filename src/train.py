@@ -1,6 +1,8 @@
 """Entraînement d'un modèle + évaluation finale.
 
 Exemples (depuis la racine du dépôt) :
+    # modèle pré-entraîné : lr plus faible pour le backbone, gelé pendant 1 époque
+    python -m src.train --root ... --model resnet50 --lr 1e-3 --lr-backbone 1e-4 --freeze-epochs 1
     python -m src.train --root data/processed/dfire_320 --model simple_cnn --sample 64 --epochs 2   # test CPU
     python -m src.train --root /kaggle/input/datasets/<user>/dfire-320 --model simple_cnn --out /kaggle/working/results
 
@@ -23,7 +25,7 @@ import torch.nn.functional as F
 
 from src.data import make_loaders, pos_weight
 from src.evaluate import (best_f1_threshold, compute_metrics, plot_confusion, plot_pr_curve, predict)
-from src.models import build_model, count_params
+from src.models import build_model, count_params, get_head, split_params
 
 
 def set_seed(seed):
@@ -45,7 +47,10 @@ def main(a):
     print(f"Paramètres : {count_params(model) / 1e6:.2f} M")
 
     criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight(a.root).to(device))
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.weight_decay)
+    backbone, head = split_params(model)
+    lr_backbone = a.lr_backbone if a.lr_backbone is not None else a.lr
+    opt = torch.optim.AdamW([{"params": backbone, "lr": lr_backbone}, {"params": head, "lr": a.lr}],
+                            weight_decay=a.weight_decay)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=a.epochs)
     use_amp = device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
@@ -53,7 +58,13 @@ def main(a):
     history, best_ap, bad, best_path = [], -1.0, 0, os.path.join(out, "best.pt")
     for epoch in range(1, a.epochs + 1):
         t0 = time.time()
+        frozen = epoch <= a.freeze_epochs  # backbone gelé pendant les premières époques
+        for p_ in backbone:
+            p_.requires_grad = not frozen
         model.train()
+        if frozen:  # backbone en mode éval (BatchNorm figée), seule la tête s'entraîne
+            model.eval()
+            get_head(model).train()
         tot, n = 0.0, 0
         for x, y in loaders["train"]:
             x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
@@ -117,6 +128,9 @@ if __name__ == "__main__":
     ap.add_argument("--epochs", type=int, default=15)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--lr-backbone", type=float, default=None,
+                    help="learning rate du backbone (défaut : égal à --lr). Ex. 1e-4 pour un modèle pré-entraîné")
+    ap.add_argument("--freeze-epochs", type=int, default=0, help="nb d'époques initiales avec backbone gelé")
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--img-size", type=int, default=224)
     ap.add_argument("--num-workers", type=int, default=2)
