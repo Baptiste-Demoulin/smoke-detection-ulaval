@@ -52,7 +52,7 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 | 1 | Collecte et audit des données | 🟡 |
 | 2 | Prétraitement et pipeline de données | 🟡 |
 | 3 | Baseline (CNN simple) | ✅ |
-| 4 | Transfert d'apprentissage : modèles comparés | ⬜ |
+| 4 | Transfert d'apprentissage : modèles comparés | 🟡 |
 | 5 | Évaluation et protocole équitable | 🟡 |
 | 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ⬜ |
 | 7 | Détection précoce sur séquences (FIgLib) | ⬜ |
@@ -142,6 +142,26 @@ Constats :
 
 ---
 
+### Comparaison des modèles (D-Fire, seed 42, un seul entraînement par modèle)
+
+| Modèle | Paramètres | Époques (arrêt) | s / époque | AP val (meilleure) | Test : P | R | F1 | AP | FN | FP |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CNN simple (15 ép., sans pré-entraînement) | 0,39 M | 15 (non convergé) | ~100 (2 workers) | 0,764 | 0,776 | 0,797 | 0,786 | 0,836 | 422 | 480 |
+| **MobileNetV3** (ImageNet, lr backbone 1e-4, gel 1 ép.) | 4,20 M | 11 (arrêt anticipé, meilleure : 7) | ~70 (4 workers) | 0,944 | 0,935 | 0,933 | **0,934** | **0,976** | 140 | 134 |
+| ResNet50 | 23,5 M | à faire | | | | | | | | |
+| EfficientNet-B0 | 4,01 M | à faire | | | | | | | | |
+| CNN simple (30 ép.) | 0,39 M | à faire | | | | | | | | |
+
+Test au seuil 0,5. MobileNetV3 avec le seuil choisi sur la validation (0,12) : P 0,896, R 0,964, F1 0,929, FN 75, FP 233.
+
+Constats sur MobileNetV3 :
+- Le pré-entraînement ImageNet apporte un gain très net sur la baseline (F1 test 0,786 → 0,934). Dès l'époque 1, avec le backbone gelé, l'AP de validation (0,842) dépasse déjà la baseline finale (0,764).
+- **Surapprentissage visible** : la loss d'entraînement descend à 0,04 alors que la loss de validation remonte de 0,40 (époque 3) à 0,67 ; l'AP reste stable, donc le classement des images est bon mais les probabilités sont trop confiantes (d'où un seuil choisi à 0,12).
+- Comme pour la baseline, **la validation est plus difficile que le test** (AP 0,944 contre 0,976). Les valeurs absolues sur le test sont donc peut-être optimistes ; c'est la comparaison entre modèles, faite sur les mêmes données, qui compte.
+- Un seul entraînement par modèle : la validation est bruitée (AP de 0,91 à 0,94 d'une époque à l'autre). Des écarts de moins de 1 point d'AP entre modèles ne seront pas interprétables sans plusieurs seeds.
+
+---
+
 ### Limites connues
 
 - D-Fire ne permet pas de tester sur des **caméras jamais vues** (pas d'identifiant de caméra) : cette exigence sera traitée avec FIgLib (Phase 9).
@@ -212,7 +232,7 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 > ViT / Swin **abandonnés** (recommandation de la prof : entraînement trop gourmand en GPU, > 24 Go de VRAM). La comparaison des 4 réseaux plus légers suffit.
 
-- ⬜ **MobileNetV3** (léger, déploiement embarqué)
+- ✅ **MobileNetV3** (léger, déploiement embarqué) : AP test 0,976, F1 test 0,934 (voir [Avancement et résultats](#avancement-et-résultats))
 - ⬜ **ResNet50** (référence classique)
 - ⬜ **EfficientNet-B0 / B3** (compromis précision / taille)
 - 🟡 Stratégie de fine-tuning : learning rate différencié (`--lr-backbone`) et gel initial (`--freeze-epochs`) implémentés ; dégel progressif par couches à décider
