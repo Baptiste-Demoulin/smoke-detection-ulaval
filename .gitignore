@@ -242,3 +242,6 @@ env/
 # --- Jupyter / Mac ---
 .ipynb_checkpoints/
 .DS_Store
+# --- Notes locales de Claude (reprise de contexte) ---
+CONTEXTE_CLAUDE.md
+.claude/

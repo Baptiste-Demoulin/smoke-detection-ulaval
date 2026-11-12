@@ -142,7 +142,9 @@ Constats :
 
 ---
 
-### Comparaison des modèles (D-Fire, seed 42, un seul entraînement par modèle)
+### Comparaison des modèles : seed 42 (premier entraînement de chaque modèle)
+
+> Résultats d'un seul entraînement par modèle. Voir plus bas la [comparaison sur 3 seeds](#comparaison-sur-3-seeds-42-1-2), qui nuance ces conclusions.
 
 Mêmes données, mêmes splits, même seed. Les modèles pré-entraînés : lr 1e-3 (tête), 1e-4 (backbone), backbone gelé 1 époque, patience 4. Le CNN simple : lr 1e-3, 30 époques max, patience 6.
 
@@ -173,6 +175,60 @@ Constats :
 - **Mêmes erreurs ?** MobileNetV3 et EfficientNet-B0 manquent exactement le même nombre de fumées (140), ResNet50 en manque 146. Il existe peut-être un noyau d'images difficiles ou mal étiquetées communes à tous les modèles : à vérifier en Phase 6 en recoupant les `test_predictions.csv`.
 - **Le test est plus facile que la validation pour tous les modèles** (par exemple AP 0,979 contre 0,915 pour ResNet50). Les valeurs absolues sur le test sont peut-être optimistes ; la comparaison entre modèles reste valable.
 - **Limites de cette comparaison :** une seule seed (les écarts de moins d'1 point ne sont pas fiables) ; les hyperparamètres ne sont pas réglés modèle par modèle ; patience 6 pour le CNN simple contre 4 pour les autres.
+
+---
+
+### Comparaison sur 3 seeds (42, 1, 2)
+
+Chaque modèle pré-entraîné a été ré-entraîné avec les seeds 1 et 2, avec exactement les mêmes réglages que la seed 42 (lr 1e-3 / 1e-4, gel 1 époque, 15 époques max, patience 4). Seuls changent l'initialisation de la tête, l'ordre des batchs et les augmentations tirées. Résultats dans `results/<modèle>_seed{42,1,2}/`.
+
+**Test, seuil 0,5 : moyenne ± écart-type sur 3 entraînements**
+
+| Modèle | AP val | Précision | Rappel | F1 | AP | AUC | FN | FP |
+|---|---|---|---|---|---|---|---|---|
+| MobileNetV3 | 0,935 ± 0,008 | 0,921 ± 0,031 | 0,927 ± 0,006 | 0,924 ± 0,015 | 0,970 ± 0,008 | 0,975 ± 0,009 | 152 ± 13 | 167 ± 72 |
+| ResNet50 | 0,924 ± 0,009 | 0,930 ± 0,026 | 0,936 ± 0,011 | 0,933 ± 0,017 | 0,976 ± 0,008 | 0,979 ± 0,006 | 134 ± 23 | 147 ± 59 |
+| **EfficientNet-B0** | 0,912 ± 0,013 | **0,943 ± 0,004** | **0,941 ± 0,008** | **0,942 ± 0,002** | **0,978 ± 0,001** | **0,981 ± 0,001** | **123 ± 16** | **119 ± 10** |
+
+**Détail par seed (test, seuil 0,5)**
+
+| Modèle | Seed | Meilleure époque / arrêt | AP val | F1 | AP | FN | FP |
+|---|---|---|---|---|---|---|---|
+| MobileNetV3 | 42 | 7 / 11 | 0,944 | 0,934 | 0,976 | 140 | 134 |
+| MobileNetV3 | 1 | **2 / 6** | 0,932 | 0,906 | 0,961 | 149 | 250 |
+| MobileNetV3 | 2 | 7 / 11 | 0,929 | 0,931 | 0,974 | 166 | 117 |
+| ResNet50 | 42 | 5 / 9 | 0,915 | 0,938 | 0,979 | 146 | 112 |
+| ResNet50 | 1 | **2 / 6** | 0,926 | 0,914 | 0,966 | 148 | 216 |
+| ResNet50 | 2 | 9 / 13 | 0,932 | 0,947 | 0,981 | 108 | 114 |
+| EfficientNet-B0 | 42 | 8 / 12 | 0,927 | 0,939 | 0,978 | 140 | 112 |
+| EfficientNet-B0 | 1 | 7 / 11 | 0,909 | 0,943 | 0,977 | 108 | 130 |
+| EfficientNet-B0 | 2 | 10 / 14 | 0,901 | 0,943 | 0,979 | 122 | 115 |
+
+**Test, seuil choisi sur la validation (moyenne ± écart-type)**
+
+| Modèle | Seuil | F1 | FN | FP |
+|---|---|---|---|---|
+| MobileNetV3 | 0,22 ± 0,23 | 0,918 ± 0,012 | 96 ± 43 | 261 ± 29 |
+| ResNet50 | 0,18 ± 0,13 | 0,922 ± 0,015 | 73 ± 15 | 266 ± 68 |
+| EfficientNet-B0 | 0,09 ± 0,08 | 0,925 ± 0,017 | 54 ± 12 | 275 ± 93 |
+
+**Ensembles (moyenne des probabilités des runs, test, seuil 0,5)** — calcul rapide à partir des `test_predictions.csv`, sans ré-entraînement :
+
+| Ensemble | Précision | Rappel | F1 | AP | FN | FP |
+|---|---|---|---|---|---|---|
+| 3 × MobileNetV3 | 0,942 | 0,935 | 0,938 | 0,974 | 136 | 120 |
+| 3 × ResNet50 | 0,947 | 0,944 | 0,945 | 0,980 | 117 | 111 |
+| 3 × EfficientNet-B0 | 0,946 | 0,947 | 0,947 | 0,981 | 110 | 112 |
+| 9 runs (3 modèles × 3 seeds) | 0,950 | 0,950 | **0,950** | 0,980 | 104 | 104 |
+
+Constats :
+- **EfficientNet-B0 est le plus fiable** : meilleur en moyenne, et surtout **très stable** (écart-type du F1 de 0,002, contre 0,015 à 0,017 pour les deux autres). Avec 4 M de paramètres, c'est le meilleur choix actuel.
+- **MobileNetV3 et ResNet50 ont un « mauvais tirage » (seed 1)** : arrêt anticipé à l'époque 6 avec une meilleure époque à 2, et un test nettement moins bon (F1 0,906 et 0,914, environ deux fois plus de fausses alertes). La cause est l'**arrêt anticipé sur une validation bruitée** : avec patience 4, quelques époques de validation défavorables suffisent à stopper l'entraînement trop tôt. Une patience plus grande, ou un critère lissé, rendrait ces modèles plus stables.
+- **L'AP de validation ne prédit pas bien le test.** EfficientNet-B0 a l'AP de validation la plus basse (0,912) mais le meilleur test ; pour MobileNetV3 seed 1, une AP de validation correcte (0,932) correspond au moins bon test. Ça confirme que la validation (tranches contiguës tirées du train) est bruitée et assez différente du test : choisir un modèle ou un seuil uniquement sur elle est risqué.
+- **Les écarts vus en seed 42 n'étaient pas interprétables**, comme on le soupçonnait : l'écart entre modèles (moins d'1 point d'AP) est du même ordre que l'écart d'une seed à l'autre pour MobileNetV3 et ResNet50.
+- **Le seuil choisi sur la validation reste instable** (0,02 à 0,48 selon la seed) : il fait toujours gagner du rappel au prix de fausses alertes, et le F1 baisse en moyenne. Confirme qu'il faudra calibrer les probabilités en Phase 8.
+- **Moyenner plusieurs modèles aide** : l'ensemble de 3 seeds d'un même modèle gagne environ 0,5 à 1,5 point de F1 par rapport à la moyenne d'un run seul, et l'ensemble des 9 runs atteint F1 0,950 (104 FN, 104 FP). Le gain reste modeste face à un coût d'inférence multiplié par 3 ou 9 : à garder comme piste, pas comme priorité.
+- **Noyau d'erreurs communes** (préparation de la Phase 6) : sur le test, **27 fumées sont manquées par les 9 runs** et 38 images sans fumée sont fausses alertes pour les 9 runs ; 105 fumées sont manquées par au moins 5 runs sur 9. Ces ~65 images systématiquement ratées sont les premières à regarder (labels douteux ? fumée minuscule ? nuage ou brume ?).
 
 ---
 
@@ -246,9 +302,9 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 > ViT / Swin **abandonnés** (recommandation de la prof : entraînement trop gourmand en GPU, > 24 Go de VRAM). La comparaison des 4 réseaux plus légers suffit.
 
-- ✅ **MobileNetV3** (léger, déploiement embarqué) : AP test 0,976, F1 test 0,934 (voir [Avancement et résultats](#avancement-et-résultats))
-- ✅ **ResNet50** (référence classique) : AP test 0,979, F1 test 0,938
-- ✅ **EfficientNet-B0** (compromis précision / taille) : AP test 0,978, F1 test 0,939
+- ✅ **MobileNetV3** (léger, déploiement embarqué) : AP test 0,970 ± 0,008, F1 test 0,924 ± 0,015 sur 3 seeds (voir [Avancement et résultats](#avancement-et-résultats))
+- ✅ **ResNet50** (référence classique) : AP test 0,976 ± 0,008, F1 test 0,933 ± 0,017
+- ✅ **EfficientNet-B0** (compromis précision / taille) : AP test 0,978 ± 0,001, F1 test 0,942 ± 0,002 → **meilleur et plus stable**
 - ⬜ *(Optionnel)* **EfficientNet-B3**
 - 🟡 Stratégie de fine-tuning : learning rate différencié (`--lr-backbone`) et gel initial (`--freeze-epochs`) implémentés ; dégel progressif par couches à décider
 - ⬜ Petite recherche d'hyperparamètres (learning rate, batch size, augmentation), identique pour tous les modèles
@@ -256,16 +312,17 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 ### Phase 5 — Évaluation et protocole équitable
 
-- ⬜ Même données, mêmes splits, mêmes seeds et même protocole pour tous les modèles
+- 🟡 Même données, mêmes splits, mêmes seeds et même protocole pour tous les modèles (✅ pour les 3 modèles pré-entraînés, seeds 42 / 1 / 2 ; le CNN simple n'a que la seed 42 et une patience de 6)
 - ✅ Métriques dans `src/evaluate.py` : précision, rappel, F1-score, AP, AUC
 - ✅ Matrice de confusion
 - ✅ Courbe précision-rappel (et AP)
-- ⬜ Plusieurs seeds et moyenne ± écart-type pour juger si les écarts entre modèles sont significatifs
-- 🟡 Tableau comparatif des modèles (première version dans [Avancement et résultats](#avancement-et-résultats) ; manquent les seeds multiples et la vitesse d'inférence)
+- ✅ Plusieurs seeds et moyenne ± écart-type pour juger si les écarts entre modèles sont significatifs (seeds 42, 1, 2 ; voir [comparaison sur 3 seeds](#comparaison-sur-3-seeds-42-1-2))
+- ⬜ *(À envisager)* Arrêt anticipé moins sensible au bruit de la validation (patience plus grande ou critère lissé) : 2 runs sur 9 se sont arrêtés à l'époque 6
+- 🟡 Tableau comparatif des modèles (moyenne ± écart-type sur 3 seeds dans [Avancement et résultats](#avancement-et-résultats) ; manque la vitesse d'inférence)
 
 ### Phase 6 — Analyse des erreurs et explicabilité
 
-- ⬜ Analyse des faux positifs et faux négatifs (galerie d'exemples classés par type d'erreur)
+- ⬜ Analyse des faux positifs et faux négatifs (galerie d'exemples classés par type d'erreur) — point de départ : les 27 fumées manquées et les 38 fausses alertes communes aux 9 runs
 - ⬜ Performances séparées sur les négatifs difficiles (nuages, brume, poussière, soleil bas)
 - ⬜ **Grad-CAM** sur les modèles principaux
   - ⬜ Vérifier que le modèle regarde bien la fumée et non le contexte (ciel, horizon, caméra…)
