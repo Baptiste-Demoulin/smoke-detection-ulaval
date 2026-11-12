@@ -1,0 +1,49 @@
+{
+  "model": "resnet50",
+  "seed": 1,
+  "params": 23510081,
+  "best_val_ap": 0.9256764190728116,
+  "args": {
+    "root": "/kaggle/input/datasets/antoninbiernacki/dfire-320",
+    "model": "resnet50",
+    "out": "/kaggle/working/results",
+    "epochs": 15,
+    "batch_size": 64,
+    "lr": 0.001,
+    "lr_backbone": 0.0001,
+    "freeze_epochs": 1,
+    "weight_decay": 0.0001,
+    "img_size": 224,
+    "num_workers": 4,
+    "patience": 4,
+    "seed": 1,
+    "sample": null,
+    "no_pretrained": false
+  },
+  "test_at_0.5": {
+    "threshold": 0.5,
+    "precision": 0.8994881340158213,
+    "recall": 0.928880345987506,
+    "f1": 0.9139479905437352,
+    "accuracy": 0.915466790524849,
+    "average_precision": 0.9664106446495966,
+    "roc_auc": 0.9722005950034825,
+    "tn": 2009,
+    "fp": 216,
+    "fn": 148,
+    "tp": 1933
+  },
+  "test_at_val_threshold": {
+    "threshold": 0.295502245426178,
+    "precision": 0.8571428571428571,
+    "recall": 0.9601153291686689,
+    "f1": 0.9057116953762466,
+    "accuracy": 0.9033906177426846,
+    "average_precision": 0.9664106446495966,
+    "roc_auc": 0.9722005950034825,
+    "tn": 1892,
+    "fp": 333,
+    "fn": 83,
+    "tp": 1998
+  }
+}
