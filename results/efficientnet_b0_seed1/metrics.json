@@ -1,0 +1,49 @@
+{
+  "model": "efficientnet_b0",
+  "seed": 1,
+  "params": 4008829,
+  "best_val_ap": 0.9086886859787744,
+  "args": {
+    "root": "/kaggle/input/datasets/antoninbiernacki/dfire-320",
+    "model": "efficientnet_b0",
+    "out": "/kaggle/working/results",
+    "epochs": 15,
+    "batch_size": 64,
+    "lr": 0.001,
+    "lr_backbone": 0.0001,
+    "freeze_epochs": 1,
+    "weight_decay": 0.0001,
+    "img_size": 224,
+    "num_workers": 4,
+    "patience": 4,
+    "seed": 1,
+    "sample": null,
+    "no_pretrained": false
+  },
+  "test_at_0.5": {
+    "threshold": 0.5,
+    "precision": 0.9381835473133618,
+    "recall": 0.9481018740989908,
+    "f1": 0.9431166347992351,
+    "accuracy": 0.9447282861124013,
+    "average_precision": 0.9772368488575509,
+    "roc_auc": 0.9812285580074402,
+    "tn": 2095,
+    "fp": 130,
+    "fn": 108,
+    "tp": 1973
+  },
+  "test_at_val_threshold": {
+    "threshold": 0.17151547968387604,
+    "precision": 0.8984409799554566,
+    "recall": 0.9692455550216242,
+    "f1": 0.9325011558021267,
+    "accuracy": 0.9321876451463075,
+    "average_precision": 0.9772368488575509,
+    "roc_auc": 0.9812285580074402,
+    "tn": 1997,
+    "fp": 228,
+    "fn": 64,
+    "tp": 2017
+  }
+}
