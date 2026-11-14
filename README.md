@@ -286,7 +286,9 @@ Constats :
 - ✅ Augmentation de données (recadrage, flip, luminosité / contraste, flou léger) appliquée au train uniquement
 - ✅ `src/data.py` : `Dataset` et `DataLoader` PyTorch lisant `metadata.csv`
 - ✅ Gestion du déséquilibre de classes (`pos_weight` ≈ 1,05 : classes quasi équilibrées)
-- 🟡 Tests rapides du pipeline (tailles et labels vérifiés ; visualisation d'un batch augmenté à faire)
+- ✅ Tests rapides du pipeline : chargement des images et des étiquettes vérifié, batch de dimensions (8, 3, 224, 224) visualisé.
+- ✅ Visualisation et comparaison des images originales et augmentées : les transformations fonctionnent correctement dans les exemples examinés.
+- ⚠️ Point à surveiller : certains recadrages et changements de luminosité peuvent rendre la fumée moins visible, notamment dans les images nocturnes.
 
 ### Phase 3 — Baseline (CNN simple)
 
