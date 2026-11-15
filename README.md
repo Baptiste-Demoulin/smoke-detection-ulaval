@@ -68,13 +68,11 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 |---|---|---|---|---|
 | **D-Fire** | 21 527 images (feu seul 1 164, fumée seule 5 867, feu + fumée 4 658, **aucun 9 838**), annotations YOLO | Entraînement principal | [github.com/gaiasd/DFireDataset](https://github.com/gaiasd/DFireDataset) · [page du projet](https://gaiasd.github.io/DFireDataset) | ⬜ (aucune licence indiquée sur la page du projet) |
 | **FIgLib (HPWREN)** | Séquences de caméras fixes, ±40 min autour de l'éclosion, plus de 100 Go au total | Détection précoce, délai de détection | [Page FIgLib](https://www.hpwren.ucsd.edu/FIgLib/) · [Données](https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/index.html) · [Archives .tgz](https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/Tar/index.html) · [Labels (boîtes englobantes, CSV)](https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/Miscellaneous/Labels/HPWREN-BB/CSV/index.html) | ⬜ ([conditions d'utilisation HPWREN](https://www.hpwren.ucsd.edu/cc.html) : citer https://www.hpwren.ucsd.edu/) |
-| **Kaggle (prototypage)** | Jeux simples déjà classés — voir remarque ci-dessous | Prototypage rapide | [Wildfire Detection Image Data](https://www.kaggle.com/datasets/brsdincer/wildfire-detection-image-data) · [Fire and Smoke Dataset](https://www.kaggle.com/datasets/dataclusterlabs/fire-and-smoke-dataset) | ⬜ |
 
 Remarques :
 
 - **D-Fire :** la catégorie « aucun » (9 838 images) contient des objets pouvant être confondus avec du feu ou de la fumée, ce qui est utile comme négatifs difficiles. Les liens de téléchargement des archives se trouvent sur la page GitHub. Ids de classe vérifiés : **0 = fumée, 1 = feu**.
 - **FIgLib :** le jeu complet dépasse 100 Go. On travaillera sur un **sous-ensemble** de séquences (téléchargement séquence par séquence ou via les archives `.tgz`). Le nom de chaque séquence suit le format `YYYYMMDD_nomfeu_caméra`, et le nom de chaque image donne le décalage en secondes par rapport à l'apparition visible du panache (`+00000` = apparition), ce qui permet de calculer le délai de détection. Pour les négatifs d'évaluation, on utilisera les images d'avant l'éclosion.
-- **Kaggle :** je n'ai pas pu confirmer de jeu « smoke / no smoke » précis. Les deux jeux listés sont des candidats (le premier est binaire feu / pas feu, environ 1 900 images) à confirmer avant usage. À remplacer par le bon lien si l'équipe en a déjà un.
 
 ---
 
