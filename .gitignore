@@ -227,6 +227,7 @@ datasets/
 
 # --- Modèles et sauvegardes d'entraînement ---
 *.pt
+!results/*/best.pt
 *.pth
 *.onnx
 *.pkl
