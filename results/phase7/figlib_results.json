@@ -1,0 +1,880 @@
+{
+  "threshold": 0.5,
+  "n_sequences": 19,
+  "aggregate": {
+    "effnet_b0_s42": {
+      "n_sequences": 19,
+      "n_detected": 13,
+      "detection_rate": 0.6842,
+      "n_false_alarms_before_ignition": 11,
+      "false_alarm_rate_before": 0.5789,
+      "mean_delay_s": 120.1,
+      "median_delay_s": 0.0,
+      "min_delay_s": 0.0,
+      "max_delay_s": 781.0
+    },
+    "effnet_b0_s1": {
+      "n_sequences": 19,
+      "n_detected": 15,
+      "detection_rate": 0.7895,
+      "n_false_alarms_before_ignition": 14,
+      "false_alarm_rate_before": 0.7368,
+      "mean_delay_s": 88.1,
+      "median_delay_s": 0.0,
+      "min_delay_s": 0.0,
+      "max_delay_s": 721.0
+    },
+    "effnet_b0_s2": {
+      "n_sequences": 19,
+      "n_detected": 13,
+      "detection_rate": 0.6842,
+      "n_false_alarms_before_ignition": 11,
+      "false_alarm_rate_before": 0.5789,
+      "mean_delay_s": 106.2,
+      "median_delay_s": 0.0,
+      "min_delay_s": 0.0,
+      "max_delay_s": 721.0
+    },
+    "resnet50_s42": {
+      "n_sequences": 19,
+      "n_detected": 15,
+      "detection_rate": 0.7895,
+      "n_false_alarms_before_ignition": 13,
+      "false_alarm_rate_before": 0.6842,
+      "mean_delay_s": 180.1,
+      "median_delay_s": 0.0,
+      "min_delay_s": 0.0,
+      "max_delay_s": 1200.0
+    },
+    "mobilenet_s42": {
+      "n_sequences": 19,
+      "n_detected": 16,
+      "detection_rate": 0.8421,
+      "n_false_alarms_before_ignition": 13,
+      "false_alarm_rate_before": 0.6842,
+      "mean_delay_s": 311.3,
+      "median_delay_s": 0.0,
+      "min_delay_s": 0.0,
+      "max_delay_s": 2280.0
+    }
+  },
+  "sequences": [
+    {
+      "sequence": "20160604_FIRE_rm-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 120.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.13381069898605347,
+          "max_score_after": 0.990016758441925
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 60.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.6468788385391235,
+          "max_score_after": 0.9995015859603882
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8279967308044434,
+          "max_score_after": 0.9996355772018433
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.7568122744560242,
+          "max_score_after": 0.999040424823761
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9048335552215576,
+          "max_score_after": 0.9990481734275818
+        }
+      }
+    },
+    {
+      "sequence": "20160604_FIRE_smer-tcs3-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 180.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.004844724666327238,
+          "max_score_after": 0.9863475561141968
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 180.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.009443062357604504,
+          "max_score_after": 0.9911854863166809
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 180.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.0012550929095596075,
+          "max_score_after": 0.9868353605270386
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 120.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.2541199326515198,
+          "max_score_after": 0.9999957084655762
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 120.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.17757533490657806,
+          "max_score_after": 0.9999775886535645
+        }
+      }
+    },
+    {
+      "sequence": "20160619_FIRE_lp-e-iqeye",
+      "n_images": 41,
+      "n_before_ignition": 20,
+      "n_after_ignition": 21,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8732703328132629,
+          "max_score_after": 0.7688873410224915
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9576936364173889,
+          "max_score_after": 0.9040367603302002
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.6749314069747925,
+          "max_score_after": 0.6258546710014343
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.6631004810333252,
+          "max_score_after": 0.6611219048500061
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9457595348358154,
+          "max_score_after": 0.9752844572067261
+        }
+      }
+    },
+    {
+      "sequence": "20160619_FIRE_om-e-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.35673409700393677,
+          "max_score_after": 0.46965140104293823
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 360.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.5818077325820923,
+          "max_score_after": 0.9681845903396606
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8401375412940979,
+          "max_score_after": 0.8166968822479248
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 300.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.5955331325531006,
+          "max_score_after": 0.7761811017990112
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9504299759864807,
+          "max_score_after": 0.8555567264556885
+        }
+      }
+    },
+    {
+      "sequence": "20160619_FIRE_pi-s-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9358072280883789,
+          "max_score_after": 0.9591959714889526
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9980939030647278,
+          "max_score_after": 0.9997069239616394
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9902778267860413,
+          "max_score_after": 0.9995008707046509
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9985587000846863,
+          "max_score_after": 0.9995249509811401
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9998338222503662,
+          "max_score_after": 0.9999165534973145
+        }
+      }
+    },
+    {
+      "sequence": "20160711_FIRE_ml-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.014697175472974777,
+          "max_score_after": 0.015487303026020527
+        },
+        "effnet_b0_s1": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.0013833815464749932,
+          "max_score_after": 0.0010046489769592881
+        },
+        "effnet_b0_s2": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.0018001837888732553,
+          "max_score_after": 0.0024944795295596123
+        },
+        "resnet50_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.18725533783435822,
+          "max_score_after": 0.2074493169784546
+        },
+        "mobilenet_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.005679023452103138,
+          "max_score_after": 0.006867110263556242
+        }
+      }
+    },
+    {
+      "sequence": "20160718_FIRE_lp-n-iqeye",
+      "n_images": 41,
+      "n_before_ignition": 20,
+      "n_after_ignition": 21,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.709021270275116,
+          "max_score_after": 0.6963642835617065
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9906423687934875,
+          "max_score_after": 0.9883100986480713
+        },
+        "effnet_b0_s2": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.34954941272735596,
+          "max_score_after": 0.26001784205436707
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.98708176612854,
+          "max_score_after": 0.977196216583252
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8254984617233276,
+          "max_score_after": 0.9470727443695068
+        }
+      }
+    },
+    {
+      "sequence": "20160718_FIRE_mg-s-iqeye",
+      "n_images": 41,
+      "n_before_ignition": 20,
+      "n_after_ignition": 21,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.15352314710617065,
+          "max_score_after": 0.23166200518608093
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.6001343131065369,
+          "max_score_after": 0.8224776387214661
+        },
+        "effnet_b0_s2": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.13290700316429138,
+          "max_score_after": 0.18009763956069946
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 1200.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.18123532831668854,
+          "max_score_after": 0.9766837954521179
+        },
+        "mobilenet_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.1180979385972023,
+          "max_score_after": 0.2889745533466339
+        }
+      }
+    },
+    {
+      "sequence": "20160718_FIRE_mw-e-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8636273741722107,
+          "max_score_after": 0.9993621706962585
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.981881320476532,
+          "max_score_after": 0.9999690055847168
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9501078724861145,
+          "max_score_after": 0.9999092817306519
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9800198078155518,
+          "max_score_after": 0.9992550015449524
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9615011215209961,
+          "max_score_after": 0.9999939203262329
+        }
+      }
+    },
+    {
+      "sequence": "20170708_Whittier_syp-n-mobo-m",
+      "n_images": 80,
+      "n_before_ignition": 40,
+      "n_after_ignition": 40,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 781.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.23266607522964478,
+          "max_score_after": 0.9984065890312195
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 721.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.1969977766275406,
+          "max_score_after": 0.988580048084259
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 721.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.1108185201883316,
+          "max_score_after": 0.9990365505218506
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 661.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.09285534918308258,
+          "max_score_after": 0.9959048628807068
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 661.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.6960280537605286,
+          "max_score_after": 0.9999682903289795
+        }
+      }
+    },
+    {
+      "sequence": "20170711_FIRE_sm-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.7522539496421814,
+          "max_score_after": 0.9909877181053162
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9893312454223633,
+          "max_score_after": 0.9995624423027039
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8145542740821838,
+          "max_score_after": 0.9935393929481506
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9328258633613586,
+          "max_score_after": 0.9990466237068176
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8963217735290527,
+          "max_score_after": 0.999881386756897
+        }
+      }
+    },
+    {
+      "sequence": "20170722_FIRE_bm-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9008751511573792,
+          "max_score_after": 0.969336748123169
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.7358014583587646,
+          "max_score_after": 0.9732304215431213
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9543219208717346,
+          "max_score_after": 0.9965344667434692
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8801097869873047,
+          "max_score_after": 0.9673847556114197
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9784441590309143,
+          "max_score_after": 0.9584316611289978
+        }
+      }
+    },
+    {
+      "sequence": "20180504_FIRE_bh-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.0016424497589468956,
+          "max_score_after": 0.0008613560348749161
+        },
+        "effnet_b0_s1": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.0034712592605501413,
+          "max_score_after": 0.004274013917893171
+        },
+        "effnet_b0_s2": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.005793491378426552,
+          "max_score_after": 0.002889558905735612
+        },
+        "resnet50_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.36459997296333313,
+          "max_score_after": 0.33136865496635437
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 480.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.36188772320747375,
+          "max_score_after": 0.6967477798461914
+        }
+      }
+    },
+    {
+      "sequence": "20180603_FIRE_sm-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 480.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.7299714088439941,
+          "max_score_after": 0.5632213354110718
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9926425814628601,
+          "max_score_after": 0.9838541150093079
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 480.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.7292341589927673,
+          "max_score_after": 0.7651414275169373
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9556912779808044,
+          "max_score_after": 0.9188662767410278
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 2280.0,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.47590288519859314,
+          "max_score_after": 0.5810490846633911
+        }
+      }
+    },
+    {
+      "sequence": "20180611_fallbrook_rm-w-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9243110418319702,
+          "max_score_after": 0.9999942779541016
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9955236911773682,
+          "max_score_after": 0.9999587535858154
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.977788507938385,
+          "max_score_after": 0.9999384880065918
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.991824209690094,
+          "max_score_after": 0.9999996423721313
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9797012805938721,
+          "max_score_after": 0.9998040795326233
+        }
+      }
+    },
+    {
+      "sequence": "20180614_Bridle_hp-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.08544395864009857,
+          "max_score_after": 0.0422222800552845
+        },
+        "effnet_b0_s1": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.15393519401550293,
+          "max_score_after": 0.02813771367073059
+        },
+        "effnet_b0_s2": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.4857087731361389,
+          "max_score_after": 0.12876339256763458
+        },
+        "resnet50_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.39659440517425537,
+          "max_score_after": 0.0632229819893837
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 1440.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8289071321487427,
+          "max_score_after": 0.6992765665054321
+        }
+      }
+    },
+    {
+      "sequence": "20180704_Benton_hp-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8237768411636353,
+          "max_score_after": 0.9892299771308899
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9734709858894348,
+          "max_score_after": 0.9979420304298401
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9886806011199951,
+          "max_score_after": 0.9998791217803955
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 420.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.6124297380447388,
+          "max_score_after": 0.9915818572044373
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.7871813178062439,
+          "max_score_after": 0.9999446868896484
+        }
+      }
+    },
+    {
+      "sequence": "20180719_Skyline_sp-n-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.5186949372291565,
+          "max_score_after": 0.4466073513031006
+        },
+        "effnet_b0_s1": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.6066338419914246,
+          "max_score_after": 0.49884942173957825
+        },
+        "effnet_b0_s2": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.39085856080055237,
+          "max_score_after": 0.15521658957004547
+        },
+        "resnet50_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.7523066997528076,
+          "max_score_after": 0.4538491368293762
+        },
+        "mobilenet_s42": {
+          "detected": false,
+          "delay_seconds": null,
+          "false_alarm_before_ignition": false,
+          "max_score_before": 0.36799195408821106,
+          "max_score_after": 0.3986365497112274
+        }
+      }
+    },
+    {
+      "sequence": "20180720_Cinnamon_wc-e-mobo-c",
+      "n_images": 81,
+      "n_before_ignition": 40,
+      "n_after_ignition": 41,
+      "models": {
+        "effnet_b0_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.7122533321380615,
+          "max_score_after": 0.6821866631507874
+        },
+        "effnet_b0_s1": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.927093505859375,
+          "max_score_after": 0.9104541540145874
+        },
+        "effnet_b0_s2": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.611989438533783,
+          "max_score_after": 0.6108899712562561
+        },
+        "resnet50_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.9808745384216309,
+          "max_score_after": 0.9738878011703491
+        },
+        "mobilenet_s42": {
+          "detected": true,
+          "delay_seconds": 0.0,
+          "false_alarm_before_ignition": true,
+          "max_score_before": 0.8598398566246033,
+          "max_score_after": 0.8905935287475586
+        }
+      }
+    }
+  ]
+}
