@@ -322,12 +322,16 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 ### Phase 6 — Analyse des erreurs et explicabilité
 
-- ⬜ Analyse des faux positifs et faux négatifs (galerie d'exemples classés par type d'erreur) — point de départ : les 27 fumées manquées et les 38 fausses alertes communes aux 9 runs
-- ⬜ Performances séparées sur les négatifs difficiles (nuages, brume, poussière, soleil bas)
-- ⬜ **Grad-CAM** sur les modèles principaux
-  - ⬜ Vérifier que le modèle regarde bien la fumée et non le contexte (ciel, horizon, caméra…)
-  - ⬜ Identifier d'éventuels biais ou raccourcis appris
-- ⬜ Corrections éventuelles (nouvelles augmentations, ajout de négatifs difficiles) puis ré-entraînement
+- ✅ Analyse des faux positifs et faux négatifs sur D-Fire.
+- ✅ Étude des erreurs communes aux 9 exécutions.
+- ✅ Analyse des négatifs difficiles : nuages, brume, poussière et soleil bas.
+- ✅ Analyse Grad-CAM sur EfficientNet-B0, MobileNetV3 et ResNet50.
+- ✅ Comparaison des cartes Grad-CAM sur 2 faux positifs et 2 faux négatifs.
+- ✅ Identification de difficultés potentielles liées au contexte visuel et aux annotations ambiguës.
+- ✅ Première expérience de correction par pondération des négatifs difficiles (x2).
+- ✅ Deuxième expérience de correction avec 38 négatifs difficiles ciblés (x3).
+- ✅ Évaluation des expériences sur les 4 306 images du test.
+- ✅ Comparaison finale des trois modèles.
 
 ### Phase 7 — Détection précoce sur séquences (FIgLib)
 
