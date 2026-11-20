@@ -1,0 +1,13 @@
+image_path,model,true_label,prediction,prob_smoke,correct
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/WEB11524.jpg,EfficientNet-B0,0,1,0.9999998807907104,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/WEB11524.jpg,MobileNetV3,0,1,0.9999994039535522,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/WEB11524.jpg,ResNet50,0,1,0.9999252557754517,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/WEB11742.jpg,EfficientNet-B0,0,1,0.9999955892562866,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/WEB11742.jpg,MobileNetV3,0,1,0.9999865293502808,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/WEB11742.jpg,ResNet50,0,1,0.9999822378158569,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/AoF08117.jpg,EfficientNet-B0,1,0,1.9645817701530177e-06,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/AoF08117.jpg,MobileNetV3,1,0,0.0023524481803178787,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/AoF08117.jpg,ResNet50,1,0,2.454020250297617e-05,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/AoF08119.jpg,EfficientNet-B0,1,0,2.433315785310697e-06,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/AoF08119.jpg,MobileNetV3,1,0,0.0040265838615596294,False
+/content/drive/MyDrive/Projet_Detection_Fumee/smoke-detection-ulaval-main/data/processed/dfire_320/images/AoF08119.jpg,ResNet50,1,0,3.380295311217196e-05,False
