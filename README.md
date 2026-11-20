@@ -54,7 +54,7 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 | 3 | Baseline (CNN simple) | ✅ |
 | 4 | Transfert d'apprentissage : modèles comparés | 🟡 |
 | 5 | Évaluation et protocole équitable | 🟡 |
-| 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ⬜ |
+| 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ✅ |
 | 7 | Détection précoce sur séquences (FIgLib) | ⬜ |
 | 8 | Réduction des fausses alertes | ⬜ |
 | 9 | Robustesse (caméras jamais vues) | ⬜ |
