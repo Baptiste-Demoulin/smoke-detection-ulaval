@@ -1,0 +1,23 @@
+{
+  "threshold": 0.5,
+  "models": [
+    {
+      "model": "effnet_b0",
+      "min_detectable_pct": 0.0277,
+      "median_detected_pct": 0.4336,
+      "n_annotated_images": 309
+    },
+    {
+      "model": "resnet50",
+      "min_detectable_pct": 0.0203,
+      "median_detected_pct": 0.4021,
+      "n_annotated_images": 309
+    },
+    {
+      "model": "mobilenet_v3",
+      "min_detectable_pct": 0.0196,
+      "median_detected_pct": 0.4021,
+      "n_annotated_images": 309
+    }
+  ]
+}
