@@ -1,0 +1,184 @@
+{
+  "threshold": 0.5,
+  "n_sequences": 59,
+  "n_values": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "results_by_N": {
+    "1": {
+      "effnet_b0_s42": {
+        "n_detected": 35,
+        "detection_rate": 0.5932,
+        "n_fa_before": 30,
+        "fa_rate_before": 0.5085,
+        "mean_delay_s": 283.0,
+        "median_delay_s": 0.0
+      },
+      "effnet_b0_s1": {
+        "n_detected": 44,
+        "detection_rate": 0.7458,
+        "n_fa_before": 38,
+        "fa_rate_before": 0.6441,
+        "mean_delay_s": 267.1,
+        "median_delay_s": 0.0
+      },
+      "effnet_b0_s2": {
+        "n_detected": 32,
+        "detection_rate": 0.5424,
+        "n_fa_before": 22,
+        "fa_rate_before": 0.3729,
+        "mean_delay_s": 479.9,
+        "median_delay_s": 299.5
+      },
+      "resnet50_s42": {
+        "n_detected": 47,
+        "detection_rate": 0.7966,
+        "n_fa_before": 41,
+        "fa_rate_before": 0.6949,
+        "mean_delay_s": 250.1,
+        "median_delay_s": 0.0
+      },
+      "mobilenet_s42": {
+        "n_detected": 44,
+        "detection_rate": 0.7458,
+        "n_fa_before": 41,
+        "fa_rate_before": 0.6949,
+        "mean_delay_s": 242.7,
+        "median_delay_s": 0.0
+      }
+    },
+    "2": {
+      "effnet_b0_s42": {
+        "n_detected": 32,
+        "detection_rate": 0.5424,
+        "n_fa_before": 29,
+        "fa_rate_before": 0.4915,
+        "mean_delay_s": 373.0,
+        "median_delay_s": 0.0
+      },
+      "effnet_b0_s1": {
+        "n_detected": 42,
+        "detection_rate": 0.7119,
+        "n_fa_before": 36,
+        "fa_rate_before": 0.6102,
+        "mean_delay_s": 341.4,
+        "median_delay_s": 0.0
+      },
+      "effnet_b0_s2": {
+        "n_detected": 31,
+        "detection_rate": 0.5254,
+        "n_fa_before": 17,
+        "fa_rate_before": 0.2881,
+        "mean_delay_s": 536.1,
+        "median_delay_s": 360.0
+      },
+      "resnet50_s42": {
+        "n_detected": 44,
+        "detection_rate": 0.7458,
+        "n_fa_before": 41,
+        "fa_rate_before": 0.6949,
+        "mean_delay_s": 302.6,
+        "median_delay_s": 0.0
+      },
+      "mobilenet_s42": {
+        "n_detected": 41,
+        "detection_rate": 0.6949,
+        "n_fa_before": 36,
+        "fa_rate_before": 0.6102,
+        "mean_delay_s": 272.2,
+        "median_delay_s": 0.0
+      }
+    },
+    "3": {
+      "effnet_b0_s42": {
+        "n_detected": 30,
+        "detection_rate": 0.5085,
+        "n_fa_before": 26,
+        "fa_rate_before": 0.4407,
+        "mean_delay_s": 390.0,
+        "median_delay_s": 0.0
+      },
+      "effnet_b0_s1": {
+        "n_detected": 41,
+        "detection_rate": 0.6949,
+        "n_fa_before": 34,
+        "fa_rate_before": 0.5763,
+        "mean_delay_s": 425.8,
+        "median_delay_s": 0.0
+      },
+      "effnet_b0_s2": {
+        "n_detected": 29,
+        "detection_rate": 0.4915,
+        "n_fa_before": 17,
+        "fa_rate_before": 0.2881,
+        "mean_delay_s": 536.0,
+        "median_delay_s": 423.0
+      },
+      "resnet50_s42": {
+        "n_detected": 43,
+        "detection_rate": 0.7288,
+        "n_fa_before": 38,
+        "fa_rate_before": 0.6441,
+        "mean_delay_s": 271.9,
+        "median_delay_s": 0.0
+      },
+      "mobilenet_s42": {
+        "n_detected": 41,
+        "detection_rate": 0.6949,
+        "n_fa_before": 33,
+        "fa_rate_before": 0.5593,
+        "mean_delay_s": 335.3,
+        "median_delay_s": 0.0
+      }
+    },
+    "5": {
+      "effnet_b0_s42": {
+        "n_detected": 29,
+        "detection_rate": 0.4915,
+        "n_fa_before": 22,
+        "fa_rate_before": 0.3729,
+        "mean_delay_s": 432.6,
+        "median_delay_s": 0.0
+      },
+      "effnet_b0_s1": {
+        "n_detected": 39,
+        "detection_rate": 0.661,
+        "n_fa_before": 31,
+        "fa_rate_before": 0.5254,
+        "mean_delay_s": 453.7,
+        "median_delay_s": 0.0
+      },
+      "effnet_b0_s2": {
+        "n_detected": 27,
+        "detection_rate": 0.4576,
+        "n_fa_before": 17,
+        "fa_rate_before": 0.2881,
+        "mean_delay_s": 553.4,
+        "median_delay_s": 541.0
+      },
+      "resnet50_s42": {
+        "n_detected": 42,
+        "detection_rate": 0.7119,
+        "n_fa_before": 37,
+        "fa_rate_before": 0.6271,
+        "mean_delay_s": 309.8,
+        "median_delay_s": 0.0
+      },
+      "mobilenet_s42": {
+        "n_detected": 39,
+        "detection_rate": 0.661,
+        "n_fa_before": 30,
+        "fa_rate_before": 0.5085,
+        "mean_delay_s": 350.9,
+        "median_delay_s": 0.0
+      }
+    }
+  },
+  "best_config": {
+    "N": 2,
+    "model": "effnet_b0_s2"
+  }
+}
