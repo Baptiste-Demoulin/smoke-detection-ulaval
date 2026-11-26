@@ -55,8 +55,8 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 | 4 | Transfert d'apprentissage : modèles comparés | 🟡 |
 | 5 | Évaluation et protocole équitable | 🟡 |
 | 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ✅ |
-| 7 | Détection précoce sur séquences (FIgLib) | ⬜ |
-| 8 | Réduction des fausses alertes | ⬜ |
+| 7 | Détection précoce sur séquences (FIgLib) | ✅ |
+| 8 | Réduction des fausses alertes | ✅ |
 | 9 | Robustesse (caméras jamais vues) | ⬜ |
 | 10 | Livrables : rapport, présentation, reproductibilité | ⬜ |
 
@@ -524,18 +524,18 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 ### Phase 7 — Détection précoce sur séquences (FIgLib)
 
-- ⬜ Définir le protocole : à partir de l'heure d'éclosion, appliquer le modèle image par image sur la séquence
-- ⬜ Mesurer le **délai de détection** (temps entre l'éclosion et la première alerte)
-- ⬜ Estimer la **plus petite fumée repérable** (taille / proportion de l'image)
-- ⬜ Comparer les modèles sur ces métriques de précocité
-- ⬜ Visualiser quelques séquences (score du modèle au cours du temps)
+- ✅ Définir le protocole : à partir de l'heure d'éclosion, appliquer le modèle image par image sur la séquence
+- ✅ Mesurer le **délai de détection** (temps entre l'éclosion et la première alerte)
+- ✅ Estimer la **plus petite fumée repérable** (taille / proportion de l'image)
+- ✅ Comparer les modèles sur ces métriques de précocité
+- ✅ Visualiser quelques séquences (score du modèle au cours du temps)
 
 ### Phase 8 — Réduction des fausses alertes
 
-- ⬜ Réglage du seuil de décision (compromis précision / rappel via la courbe PR)
-- ⬜ **Règle de persistance** : alerte après N images positives consécutives
-- ⬜ Étudier l'effet de N sur le nombre de fausses alertes **et** sur le délai de détection
-- ⬜ Mesurer le taux de fausses alertes (par jour / par caméra) sur des séquences sans feu
+- ✅ Réglage du seuil de décision (compromis précision / rappel via la courbe PR)
+- ✅ **Règle de persistance** : alerte après N images positives consécutives
+- ✅ Étudier l'effet de N sur le nombre de fausses alertes **et** sur le délai de détection
+- ✅ Mesurer le taux de fausses alertes (par jour / par caméra) sur des séquences sans feu
 
 ### Phase 9 — Robustesse (caméras jamais vues)
 
