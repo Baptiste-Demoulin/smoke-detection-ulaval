@@ -14,7 +14,7 @@ Nommage FIgLib : chaque image a un offset signé dans son stem, ex. :
   lp-w-mobo-c+00300.jpg  → offset  300 s (5 min après)
 
 Usage (depuis la racine du dépôt) :
-    python -m src.evaluate_figlib \\
+    python -m src.inference_figlib \\
         --seq-dir /kaggle/working/figlib_sequences \\
         --model-paths results/efficientnet_b0_seed42/best.pt results/resnet50_seed42/best.pt \\
         --model-names effnet_b0 resnet50 \\
