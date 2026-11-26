@@ -1,6 +1,6 @@
 {
   "threshold": 0.5,
-  "n_sequences": 59,
+  "n_sequences": 150,
   "n_values": [
     1,
     2,
@@ -10,274 +10,274 @@
   "results_by_N": {
     "1": {
       "effnet_b0_s42": {
-        "n_detected": 35,
-        "detection_rate": 0.5932,
-        "n_fa_before": 30,
-        "fa_rate_before": 0.5085,
-        "mean_delay_s": 283.0,
+        "n_detected": 84,
+        "detection_rate": 0.56,
+        "n_fa_before": 63,
+        "fa_rate_before": 0.42,
+        "mean_delay_s": 505.6,
         "median_delay_s": 0.0
       },
       "effnet_b0_s1": {
-        "n_detected": 44,
-        "detection_rate": 0.7458,
-        "n_fa_before": 38,
-        "fa_rate_before": 0.6441,
-        "mean_delay_s": 267.1,
+        "n_detected": 105,
+        "detection_rate": 0.7,
+        "n_fa_before": 81,
+        "fa_rate_before": 0.54,
+        "mean_delay_s": 386.7,
         "median_delay_s": 0.0
       },
       "effnet_b0_s2": {
-        "n_detected": 32,
-        "detection_rate": 0.5424,
-        "n_fa_before": 22,
-        "fa_rate_before": 0.3729,
-        "mean_delay_s": 479.9,
-        "median_delay_s": 299.5
+        "n_detected": 86,
+        "detection_rate": 0.5733,
+        "n_fa_before": 53,
+        "fa_rate_before": 0.3533,
+        "mean_delay_s": 515.5,
+        "median_delay_s": 238.5
       },
       "resnet50_s42": {
-        "n_detected": 47,
-        "detection_rate": 0.7966,
-        "n_fa_before": 41,
-        "fa_rate_before": 0.6949,
-        "mean_delay_s": 250.1,
+        "n_detected": 112,
+        "detection_rate": 0.7467,
+        "n_fa_before": 90,
+        "fa_rate_before": 0.6,
+        "mean_delay_s": 363.7,
         "median_delay_s": 0.0
       },
       "mobilenet_s42": {
-        "n_detected": 44,
-        "detection_rate": 0.7458,
-        "n_fa_before": 41,
-        "fa_rate_before": 0.6949,
-        "mean_delay_s": 242.7,
+        "n_detected": 113,
+        "detection_rate": 0.7533,
+        "n_fa_before": 90,
+        "fa_rate_before": 0.6,
+        "mean_delay_s": 316.3,
         "median_delay_s": 0.0
       }
     },
     "2": {
       "effnet_b0_s42": {
-        "n_detected": 32,
-        "detection_rate": 0.5424,
-        "n_fa_before": 29,
-        "fa_rate_before": 0.4915,
-        "mean_delay_s": 373.0,
+        "n_detected": 74,
+        "detection_rate": 0.4933,
+        "n_fa_before": 59,
+        "fa_rate_before": 0.3933,
+        "mean_delay_s": 466.8,
         "median_delay_s": 0.0
       },
       "effnet_b0_s1": {
-        "n_detected": 42,
-        "detection_rate": 0.7119,
-        "n_fa_before": 36,
-        "fa_rate_before": 0.6102,
-        "mean_delay_s": 341.4,
+        "n_detected": 100,
+        "detection_rate": 0.6667,
+        "n_fa_before": 75,
+        "fa_rate_before": 0.5,
+        "mean_delay_s": 422.9,
         "median_delay_s": 0.0
       },
       "effnet_b0_s2": {
-        "n_detected": 31,
-        "detection_rate": 0.5254,
-        "n_fa_before": 17,
-        "fa_rate_before": 0.2881,
-        "mean_delay_s": 536.1,
-        "median_delay_s": 360.0
+        "n_detected": 85,
+        "detection_rate": 0.5667,
+        "n_fa_before": 50,
+        "fa_rate_before": 0.3333,
+        "mean_delay_s": 577.5,
+        "median_delay_s": 418.0
       },
       "resnet50_s42": {
-        "n_detected": 44,
-        "detection_rate": 0.7458,
-        "n_fa_before": 41,
-        "fa_rate_before": 0.6949,
-        "mean_delay_s": 302.6,
+        "n_detected": 103,
+        "detection_rate": 0.6867,
+        "n_fa_before": 86,
+        "fa_rate_before": 0.5733,
+        "mean_delay_s": 355.7,
         "median_delay_s": 0.0
       },
       "mobilenet_s42": {
-        "n_detected": 41,
-        "detection_rate": 0.6949,
-        "n_fa_before": 36,
-        "fa_rate_before": 0.6102,
-        "mean_delay_s": 272.2,
+        "n_detected": 104,
+        "detection_rate": 0.6933,
+        "n_fa_before": 84,
+        "fa_rate_before": 0.56,
+        "mean_delay_s": 336.9,
         "median_delay_s": 0.0
       }
     },
     "3": {
       "effnet_b0_s42": {
-        "n_detected": 30,
-        "detection_rate": 0.5085,
-        "n_fa_before": 26,
-        "fa_rate_before": 0.4407,
-        "mean_delay_s": 390.0,
+        "n_detected": 69,
+        "detection_rate": 0.46,
+        "n_fa_before": 53,
+        "fa_rate_before": 0.3533,
+        "mean_delay_s": 437.3,
         "median_delay_s": 0.0
       },
       "effnet_b0_s1": {
-        "n_detected": 41,
-        "detection_rate": 0.6949,
-        "n_fa_before": 34,
-        "fa_rate_before": 0.5763,
-        "mean_delay_s": 425.8,
+        "n_detected": 96,
+        "detection_rate": 0.64,
+        "n_fa_before": 74,
+        "fa_rate_before": 0.4933,
+        "mean_delay_s": 403.0,
         "median_delay_s": 0.0
       },
       "effnet_b0_s2": {
-        "n_detected": 29,
-        "detection_rate": 0.4915,
-        "n_fa_before": 17,
-        "fa_rate_before": 0.2881,
-        "mean_delay_s": 536.0,
-        "median_delay_s": 423.0
+        "n_detected": 80,
+        "detection_rate": 0.5333,
+        "n_fa_before": 48,
+        "fa_rate_before": 0.32,
+        "mean_delay_s": 584.9,
+        "median_delay_s": 448.5
       },
       "resnet50_s42": {
-        "n_detected": 43,
-        "detection_rate": 0.7288,
-        "n_fa_before": 38,
-        "fa_rate_before": 0.6441,
-        "mean_delay_s": 271.9,
+        "n_detected": 100,
+        "detection_rate": 0.6667,
+        "n_fa_before": 83,
+        "fa_rate_before": 0.5533,
+        "mean_delay_s": 343.1,
         "median_delay_s": 0.0
       },
       "mobilenet_s42": {
-        "n_detected": 41,
-        "detection_rate": 0.6949,
-        "n_fa_before": 33,
-        "fa_rate_before": 0.5593,
-        "mean_delay_s": 335.3,
+        "n_detected": 104,
+        "detection_rate": 0.6933,
+        "n_fa_before": 79,
+        "fa_rate_before": 0.5267,
+        "mean_delay_s": 446.4,
         "median_delay_s": 0.0
       }
     },
     "5": {
       "effnet_b0_s42": {
-        "n_detected": 29,
-        "detection_rate": 0.4915,
-        "n_fa_before": 22,
-        "fa_rate_before": 0.3729,
-        "mean_delay_s": 432.6,
+        "n_detected": 64,
+        "detection_rate": 0.4267,
+        "n_fa_before": 48,
+        "fa_rate_before": 0.32,
+        "mean_delay_s": 430.2,
         "median_delay_s": 0.0
       },
       "effnet_b0_s1": {
-        "n_detected": 39,
-        "detection_rate": 0.661,
-        "n_fa_before": 31,
-        "fa_rate_before": 0.5254,
-        "mean_delay_s": 453.7,
+        "n_detected": 92,
+        "detection_rate": 0.6133,
+        "n_fa_before": 69,
+        "fa_rate_before": 0.46,
+        "mean_delay_s": 436.2,
         "median_delay_s": 0.0
       },
       "effnet_b0_s2": {
-        "n_detected": 27,
-        "detection_rate": 0.4576,
-        "n_fa_before": 17,
-        "fa_rate_before": 0.2881,
-        "mean_delay_s": 553.4,
-        "median_delay_s": 541.0
+        "n_detected": 74,
+        "detection_rate": 0.4933,
+        "n_fa_before": 45,
+        "fa_rate_before": 0.3,
+        "mean_delay_s": 621.0,
+        "median_delay_s": 480.0
       },
       "resnet50_s42": {
-        "n_detected": 42,
-        "detection_rate": 0.7119,
-        "n_fa_before": 37,
-        "fa_rate_before": 0.6271,
-        "mean_delay_s": 309.8,
+        "n_detected": 97,
+        "detection_rate": 0.6467,
+        "n_fa_before": 81,
+        "fa_rate_before": 0.54,
+        "mean_delay_s": 403.1,
         "median_delay_s": 0.0
       },
       "mobilenet_s42": {
-        "n_detected": 39,
-        "detection_rate": 0.661,
-        "n_fa_before": 30,
-        "fa_rate_before": 0.5085,
-        "mean_delay_s": 350.9,
+        "n_detected": 100,
+        "detection_rate": 0.6667,
+        "n_fa_before": 75,
+        "fa_rate_before": 0.5,
+        "mean_delay_s": 508.6,
         "median_delay_s": 0.0
       }
     }
   },
   "pr_results": {
     "effnet_b0_s42": {
-      "ap": 0.6074,
+      "ap": 0.5997,
       "best_threshold": 0.0,
-      "best_f1": 0.675
+      "best_f1": 0.674
     },
     "effnet_b0_s1": {
-      "ap": 0.628,
+      "ap": 0.601,
       "best_threshold": 0.0,
-      "best_f1": 0.674
+      "best_f1": 0.672
     },
     "effnet_b0_s2": {
-      "ap": 0.6408,
+      "ap": 0.6193,
       "best_threshold": 0.0,
-      "best_f1": 0.674
+      "best_f1": 0.672
     },
     "resnet50_s42": {
-      "ap": 0.6359,
+      "ap": 0.605,
       "best_threshold": 0.0,
-      "best_f1": 0.675
+      "best_f1": 0.672
     },
     "mobilenet_s42": {
-      "ap": 0.6603,
+      "ap": 0.6251,
       "best_threshold": 0.0,
-      "best_f1": 0.675
+      "best_f1": 0.671
     }
   },
   "fa_nofire": {
     "effnet_b0_s42": {
-      "total_preig_hours": 38.9,
+      "total_preig_hours": 98.6,
       "alerts": {
-        "1": 846,
-        "2": 404,
-        "3": 255,
-        "5": 146
+        "1": 1741,
+        "2": 831,
+        "3": 528,
+        "5": 300
       },
       "fa_per_hour": {
-        "1": 21.739,
-        "2": 10.381,
-        "3": 6.553,
-        "5": 3.752
+        "1": 17.656,
+        "2": 8.428,
+        "3": 5.355,
+        "5": 3.042
       }
     },
     "effnet_b0_s1": {
-      "total_preig_hours": 38.9,
+      "total_preig_hours": 98.6,
       "alerts": {
-        "1": 1119,
-        "2": 539,
-        "3": 341,
-        "5": 202
+        "1": 2463,
+        "2": 1180,
+        "3": 756,
+        "5": 434
       },
       "fa_per_hour": {
-        "1": 28.754,
-        "2": 13.85,
-        "3": 8.763,
-        "5": 5.191
+        "1": 24.979,
+        "2": 11.967,
+        "3": 7.667,
+        "5": 4.401
       }
     },
     "effnet_b0_s2": {
-      "total_preig_hours": 38.9,
+      "total_preig_hours": 98.6,
       "alerts": {
-        "1": 524,
-        "2": 248,
-        "3": 162,
-        "5": 95
+        "1": 1526,
+        "2": 731,
+        "3": 475,
+        "5": 275
       },
       "fa_per_hour": {
-        "1": 13.465,
-        "2": 6.373,
-        "3": 4.163,
-        "5": 2.441
+        "1": 15.476,
+        "2": 7.413,
+        "3": 4.817,
+        "5": 2.789
       }
     },
     "resnet50_s42": {
-      "total_preig_hours": 38.9,
+      "total_preig_hours": 98.6,
       "alerts": {
-        "1": 1258,
-        "2": 607,
-        "3": 384,
-        "5": 224
+        "1": 2805,
+        "2": 1349,
+        "3": 861,
+        "5": 502
       },
       "fa_per_hour": {
-        "1": 32.326,
-        "2": 15.598,
-        "3": 9.867,
-        "5": 5.756
+        "1": 28.447,
+        "2": 13.681,
+        "3": 8.732,
+        "5": 5.091
       }
     },
     "mobilenet_s42": {
-      "total_preig_hours": 38.9,
+      "total_preig_hours": 98.6,
       "alerts": {
-        "1": 1054,
-        "2": 499,
-        "3": 320,
-        "5": 188
+        "1": 2552,
+        "2": 1220,
+        "3": 776,
+        "5": 452
       },
       "fa_per_hour": {
-        "1": 27.084,
-        "2": 12.823,
-        "3": 8.223,
-        "5": 4.831
+        "1": 25.881,
+        "2": 12.373,
+        "3": 7.87,
+        "5": 4.584
       }
     }
   },
