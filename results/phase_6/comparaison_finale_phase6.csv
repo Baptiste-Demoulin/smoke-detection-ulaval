@@ -1,0 +1,4 @@
+Modele,FP,FN,Precision,Recall,F1,Variation_FP,Variation_FN
+EfficientNet-B0 initial,112,140,0.9454,0.9327,0.939,0,0
+Hard Negatives x2,114,123,0.945,0.9409,0.9429,2,-17
+Hard Negatives x3,129,121,0.9382,0.9419,0.94,17,-19

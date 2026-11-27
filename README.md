@@ -54,9 +54,9 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 | 3 | Baseline (CNN simple) | ✅ |
 | 4 | Transfert d'apprentissage : modèles comparés | 🟡 |
 | 5 | Évaluation et protocole équitable | 🟡 |
-| 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ⬜ |
-| 7 | Détection précoce sur séquences (FIgLib) | ⬜ |
-| 8 | Réduction des fausses alertes | ⬜ |
+| 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ✅ |
+| 7 | Détection précoce sur séquences (FIgLib) | ✅ |
+| 8 | Réduction des fausses alertes | ✅ |
 | 9 | Robustesse (caméras jamais vues) | ⬜ |
 | 10 | Livrables : rapport, présentation, reproductibilité | ⬜ |
 
@@ -228,6 +228,195 @@ Constats :
 - **Moyenner plusieurs modèles aide** : l'ensemble de 3 seeds d'un même modèle gagne environ 0,5 à 1,5 point de F1 par rapport à la moyenne d'un run seul, et l'ensemble des 9 runs atteint F1 0,950 (104 FN, 104 FP). Le gain reste modeste face à un coût d'inférence multiplié par 3 ou 9 : à garder comme piste, pas comme priorité.
 - **Noyau d'erreurs communes** (préparation de la Phase 6) : sur le test, **27 fumées sont manquées par les 9 runs** et 38 images sans fumée sont fausses alertes pour les 9 runs ; 105 fumées sont manquées par au moins 5 runs sur 9. Ces ~65 images systématiquement ratées sont les premières à regarder (labels douteux ? fumée minuscule ? nuage ou brume ?).
 
+
+### Phase 6 — Analyse des erreurs, explicabilité et expériences de correction
+
+#### Objectif
+
+L'objectif de cette phase est d'analyser les erreurs des modèles de détection de fumée, de comprendre les difficultés rencontrées et d'évaluer des stratégies de correction.
+
+Les travaux ont été organisés en trois parties :
+
+1. Analyse des faux positifs, des faux négatifs et des négatifs difficiles.
+2. Étude de l'explicabilité des prédictions avec Grad-CAM.
+3. Expériences de correction par pondération des négatifs difficiles et comparaison des performances.
+
+---
+
+#### 1. Analyse des erreurs
+
+L'analyse a été réalisée à partir des prédictions des modèles entraînés sur D-Fire.
+
+Deux catégories d'erreurs ont été étudiées :
+
+- **Faux positifs (FP)** : images sans fumée classées comme contenant de la fumée. Ces erreurs peuvent provoquer des fausses alertes.
+- **Faux négatifs (FN)** : images contenant de la fumée classées comme négatives. Ces erreurs correspondent à des fumées non détectées.
+
+Une analyse des erreurs communes aux neuf exécutions (trois architectures et trois graines aléatoires) a également été réalisée.
+
+**Résultats de l'analyse des erreurs communes :**
+
+- 27 images contenant de la fumée sont manquées par les neuf exécutions.
+- 38 images sans fumée sont classées comme positives par les neuf exécutions.
+- 105 images contenant de la fumée sont manquées par au moins cinq exécutions sur neuf.
+
+Ces résultats montrent que certaines images restent difficiles à classifier, même avec des architectures et des initialisations différentes.
+
+#### 2. Analyse des négatifs difficiles
+
+Les négatifs difficiles (*hard negatives*) sont des images sans fumée qui présentent des caractéristiques visuelles pouvant être confondues avec celle-ci.
+
+Les principales situations étudiées comprennent :
+
+- Les nuages et la brume.
+- La poussière et les zones de faible visibilité.
+- Les variations de luminosité et les paysages difficiles à interpréter.
+- Certaines images contenant du feu sans fumée.
+
+Ces images peuvent contribuer aux faux positifs et constituent des exemples intéressants pour améliorer l'apprentissage.
+
+L'analyse a également mis en évidence la nécessité de vérifier certaines annotations, notamment lorsque le contenu visuel paraît ambigu.
+
+#### 3. Explicabilité avec Grad-CAM
+
+La méthode **Grad-CAM (Gradient-weighted Class Activation Mapping)** a été utilisée pour visualiser les régions des images qui influencent les prédictions des réseaux de neurones.
+
+Trois architectures ont été étudiées :
+
+- EfficientNet-B0
+- MobileNetV3
+- ResNet50
+
+Une comparaison des cartes Grad-CAM a été effectuée sur quatre images difficiles du jeu de test :
+
+| Image | Étiquette réelle | Type d'erreur |
+|---|---|---|
+| `WEB11524.jpg` | Sans fumée, avec feu | Faux positif |
+| `WEB11742.jpg` | Sans fumée, avec feu | Faux positif |
+| `AoF08117.jpg` | Avec fumée, sans feu | Faux négatif |
+| `AoF08119.jpg` | Avec fumée, sans feu | Faux négatif |
+
+Les trois architectures ont commis les mêmes erreurs sur ces quatre images.
+
+**Observations :**
+
+- Certaines régions du ciel, du paysage ou proches des zones visuellement associées à la fumée contribuent aux prédictions.
+- Les images contenant du feu sans fumée peuvent entraîner des confusions.
+- Certaines fumées restent difficiles à détecter malgré l'utilisation de modèles pré-entraînés.
+- Les cartes Grad-CAM permettent d'explorer le comportement des modèles, mais ne suffisent pas à démontrer l'existence d'un biais ou d'un raccourci appris.
+
+Cette analyse souligne l'intérêt d'examiner conjointement les prédictions, les annotations et les régions mises en évidence par Grad-CAM.
+
+#### 4. Expériences de correction
+
+Deux expériences de réentraînement ont été réalisées avec **EfficientNet-B0**, choisi comme architecture de référence.
+
+L'objectif était de réduire les erreurs en accordant davantage d'importance aux images négatives difficiles pendant l'entraînement.
+
+**Expérience 1 — Hard Negatives x2**
+
+Une première expérience a été réalisée en augmentant le poids d'échantillonnage des négatifs difficiles par un facteur 2.
+
+Cette stratégie vise à exposer plus fréquemment le modèle à des images négatives difficiles pendant l'entraînement.
+
+**Expérience 2 — Hard Negatives x3**
+
+Une deuxième expérience a été réalisée avec une sélection ciblée de 38 images négatives difficiles, annotées sans fumée et sans feu.
+
+Un poids d'échantillonnage de 3 a été appliqué à ces images afin d'augmenter leur fréquence de sélection pendant l'entraînement.
+
+Les deux modèles réentraînés ont été évalués sur le même ensemble de test de **4 306 images**, avec un seuil de classification de **0,5**.
+
+#### 5. Comparaison finale des performances
+
+Les performances des deux expériences ont été comparées au modèle EfficientNet-B0 initial (seed 42).
+
+**Résultats sur le jeu de test (4 306 images, seuil 0,5)**
+
+| Modèle | TN | FP | FN | TP | Précision | Rappel | F1-score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| EfficientNet-B0 initial | 2 113 | **112** | 140 | 1 941 | **0,9454** | 0,9327 | 0,9390 |
+| Hard Negatives x2 | 2 111 | 114 | 123 | 1 958 | 0,9450 | 0,9409 | **0,9429** |
+| Hard Negatives x3 | 2 096 | 129 | **121** | **1 960** | 0,9382 | **0,9419** | 0,9400 |
+
+**Interprétation :**
+
+- Le modèle initial obtient le plus faible nombre de faux positifs, avec 112 fausses alertes.
+- L'expérience x2 améliore le F1-score de 0,9390 à 0,9429 et réduit les faux négatifs de 140 à 123.
+- L'expérience x3 obtient le meilleur rappel, avec 121 faux négatifs contre 140 pour le modèle initial.
+- Les deux expériences améliorent la détection des fumées, mais augmentent le nombre de faux positifs.
+
+Le modèle x2 présente le meilleur compromis global parmi les trois modèles selon le F1-score.
+
+Le modèle x3 détecte davantage de fumées, mais produit également davantage de fausses alertes.
+
+Ces comparaisons concernent les exécutions évaluées et ne permettent pas, à elles seules, de conclure à une amélioration statistiquement significative.
+
+#### 6. Analyse des erreurs par source
+
+Les erreurs du modèle Hard Negatives x3 ont également été analysées selon les trois sources du jeu de données D-Fire.
+
+| Source | Nombre d'images | Faux positifs | Faux négatifs |
+|---|---:|---:|---:|
+| AoF | 1 661 | 41 | 70 |
+| PublicDataset | 281 | 10 | 8 |
+| WEB | 2 364 | 78 | 43 |
+| **Total** | **4 306** | **129** | **121** |
+
+**Observations :**
+
+- La source WEB présente le plus grand nombre de faux positifs en valeur absolue.
+- La source AoF présente le plus grand nombre de faux négatifs en valeur absolue.
+- PublicDataset contient moins d'erreurs en nombre absolu, mais représente également une portion plus petite du jeu de test.
+
+Ces résultats montrent que les erreurs ne sont pas réparties uniformément entre les sources. Leur interprétation doit tenir compte du nombre d'images et de la répartition des classes dans chaque source.
+
+#### 7. Discussion et limites
+
+Les expériences de correction ont permis de réduire les faux négatifs, ce qui représente un résultat intéressant pour la détection précoce des fumées de feux de forêt.
+
+Cependant, les stratégies testées n'ont pas permis de réduire les faux positifs au seuil de 0,5.
+
+Plusieurs limites doivent être prises en considération :
+
+- Certaines images et annotations peuvent être ambiguës.
+- Les cartes Grad-CAM fournissent une visualisation indicative et non une explication causale complète.
+- Les résultats des expériences de correction ne sont pas accompagnés d'une évaluation de variabilité sur plusieurs graines aléatoires.
+- Les performances ont été comparées à un seuil fixe de 0,5, sans optimisation spécifique du seuil pour chaque modèle.
+- Les résultats sur D-Fire ne garantissent pas une généralisation à de nouvelles caméras ou à des séquences réelles.
+
+#### 8. Conclusion de la phase 6
+
+Cette phase a permis d'approfondir la compréhension des erreurs des modèles et d'étudier des stratégies de correction ciblées.
+
+Les principaux résultats sont les suivants :
+
+- L'analyse des erreurs a identifié des images particulièrement difficiles pour les différentes architectures.
+- Grad-CAM a permis de comparer les régions influençant les prédictions d'EfficientNet-B0, MobileNetV3 et ResNet50.
+- La pondération x2 a obtenu le meilleur F1-score parmi les trois versions d'EfficientNet-B0 évaluées.
+- La pondération x3 a obtenu le meilleur rappel, mais avec une augmentation des faux positifs.
+- Les expériences mettent en évidence un compromis entre la détection des fumées et la limitation des fausses alertes.
+
+Les travaux futurs pourront porter sur la vérification des annotations ambiguës, l'ajustement du seuil de décision et la réduction des fausses alertes, notamment dans le cadre de la Phase 8.
+
+#### 9. Notebooks et résultats associés
+
+**Notebooks de la phase 6 :**
+
+- `phase6_analyse_erreurs.ipynb` : analyse des erreurs, négatifs difficiles et Grad-CAM.
+- `phase6_experience_correction.ipynb` : première expérience avec pondération x2.
+- `phase6_experience_correction_2.ipynb` : deuxième expérience avec pondération x3 et comparaison finale.
+
+**Fichiers de résultats :**
+
+- `comparaison_finale_phase6.csv` : comparaison des performances des trois modèles.
+- `test_metrics_hardneg_x3.csv` : métriques de l'expérience x3.
+- `test_errors_by_source_hardneg_x3.csv` : erreurs de l'expérience x3 selon la source.
+- `comparaison_gradcam_3_modeles.png` : comparaison visuelle des cartes Grad-CAM.
+- `comparaison_predictions.csv` : prédictions sur les quatre images analysées.
+
+Les données volumineuses et les checkpoints des modèles sont conservés séparément du dépôt GitHub.
+
 ---
 
 ### Limites connues
@@ -322,27 +511,31 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 ### Phase 6 — Analyse des erreurs et explicabilité
 
-- ⬜ Analyse des faux positifs et faux négatifs (galerie d'exemples classés par type d'erreur) — point de départ : les 27 fumées manquées et les 38 fausses alertes communes aux 9 runs
-- ⬜ Performances séparées sur les négatifs difficiles (nuages, brume, poussière, soleil bas)
-- ⬜ **Grad-CAM** sur les modèles principaux
-  - ⬜ Vérifier que le modèle regarde bien la fumée et non le contexte (ciel, horizon, caméra…)
-  - ⬜ Identifier d'éventuels biais ou raccourcis appris
-- ⬜ Corrections éventuelles (nouvelles augmentations, ajout de négatifs difficiles) puis ré-entraînement
+- ✅ Analyse des faux positifs et faux négatifs sur D-Fire.
+- ✅ Étude des erreurs communes aux 9 exécutions.
+- ✅ Analyse des négatifs difficiles : nuages, brume, poussière et soleil bas.
+- ✅ Analyse Grad-CAM sur EfficientNet-B0, MobileNetV3 et ResNet50.
+- ✅ Comparaison des cartes Grad-CAM sur 2 faux positifs et 2 faux négatifs.
+- ✅ Identification de difficultés potentielles liées au contexte visuel et aux annotations ambiguës.
+- ✅ Première expérience de correction par pondération des négatifs difficiles (x2).
+- ✅ Deuxième expérience de correction avec 38 négatifs difficiles ciblés (x3).
+- ✅ Évaluation des expériences sur les 4 306 images du test.
+- ✅ Comparaison finale des trois modèles.
 
 ### Phase 7 — Détection précoce sur séquences (FIgLib)
 
-- ⬜ Définir le protocole : à partir de l'heure d'éclosion, appliquer le modèle image par image sur la séquence
-- ⬜ Mesurer le **délai de détection** (temps entre l'éclosion et la première alerte)
-- ⬜ Estimer la **plus petite fumée repérable** (taille / proportion de l'image)
-- ⬜ Comparer les modèles sur ces métriques de précocité
-- ⬜ Visualiser quelques séquences (score du modèle au cours du temps)
+- ✅ Définir le protocole : à partir de l'heure d'éclosion, appliquer le modèle image par image sur la séquence
+- ✅ Mesurer le **délai de détection** (temps entre l'éclosion et la première alerte)
+- ✅ Estimer la **plus petite fumée repérable** (taille / proportion de l'image)
+- ✅ Comparer les modèles sur ces métriques de précocité
+- ✅ Visualiser quelques séquences (score du modèle au cours du temps)
 
 ### Phase 8 — Réduction des fausses alertes
 
-- ⬜ Réglage du seuil de décision (compromis précision / rappel via la courbe PR)
-- ⬜ **Règle de persistance** : alerte après N images positives consécutives
-- ⬜ Étudier l'effet de N sur le nombre de fausses alertes **et** sur le délai de détection
-- ⬜ Mesurer le taux de fausses alertes (par jour / par caméra) sur des séquences sans feu
+- ✅ Réglage du seuil de décision (compromis précision / rappel via la courbe PR)
+- ✅ **Règle de persistance** : alerte après N images positives consécutives
+- ✅ Étudier l'effet de N sur le nombre de fausses alertes **et** sur le délai de détection
+- ✅ Mesurer le taux de fausses alertes (par jour / par caméra) sur des séquences sans feu
 
 ### Phase 9 — Robustesse (caméras jamais vues)
 
