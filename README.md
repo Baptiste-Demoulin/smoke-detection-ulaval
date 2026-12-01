@@ -57,7 +57,7 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 | 6 | Analyse des erreurs et explicabilité (Grad-CAM) | ✅ |
 | 7 | Détection précoce sur séquences (FIgLib) | ✅ |
 | 8 | Réduction des fausses alertes | ✅ |
-| 9 | Robustesse (caméras jamais vues) | ⬜ |
+| 9 | Robustesse (caméras jamais vues) | ✅ |
 | 10 | Livrables : rapport, présentation, reproductibilité | ⬜ |
 
 ---
@@ -419,9 +419,65 @@ Les données volumineuses et les checkpoints des modèles sont conservés sépar
 
 ---
 
+### Phase 9 — Robustesse (caméras jamais vues et test inter-jeux)
+
+#### 1. Objectif et protocole
+
+Comme D-Fire ne contient pas d'identifiant de caméra, la généralisation à des **caméras et sites absents de l'entraînement** a été évaluée sur **FIgLib (HPWREN)** : **150 séquences** couvrant **84 caméras uniques** et **30 sites** (**11 733 images** : 5 803 avant l'éclosion `offset < 0` → label `0` ; 5 930 après `offset >= 0` → label `1`).
+
+Les travaux s'articulent autour de trois volets (`src/phase9_robustness.py`, `notebooks/phase9_robustness.ipynb`) :
+
+1. **Test inter-jeux de données (D-Fire → FIgLib)** pour les 10 runs entraînés sur D-Fire (`simple_cnn` seed 42, et `mobilenet_v3`, `resnet50`, `efficientnet_b0` sur les 3 seeds `42`, `1`, `2`), avec mesure de la dégradation ($\Delta\text{AP}$, $\Delta\text{F1}$, $\Delta\text{AUC}$) par rapport au test D-Fire.
+2. **Analyse par caméra jamais vue et split intra-FIgLib par site** (21 sites pour l'entraînement/validation vs **9 sites jamais vus** en test : `mg`, `ml`, `mpo`, `rm`, `sdsc`, `stgo`, `syp`, `wc`, `wilson`), afin de séparer le **décalage de domaine** D-Fire → FIgLib de la **généralisation entre caméras**.
+3. **Analyse des limites** selon le type de capteur (`mobo-c`, `mobo-m`, `iqeye`, `mobo`), la luminosité, l'heure locale, le contraste (brume/nuages) et l'âge du panache.
+
+#### 2. Dégradation inter-jeux : D-Fire (test classique) vs FIgLib (caméras jamais vues)
+
+**Moyenne ± écart-type par architecture (seuil 0,5 sur FIgLib, 11 733 images) :**
+
+| Architecture | AP D-Fire | AP FIgLib | $\Delta$ AP | F1 D-Fire | F1 FIgLib | $\Delta$ F1 | Précision FIgLib | Rappel FIgLib | Temps/img (MPS) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Simple CNN (1 seed) | 0,880 | 0,498 | -0,382 | 0,826 | 0,566 | -0,260 | 0,496 | 0,658 | 1,60 ms |
+| MobileNetV3 (3 seeds) | 0,970 ± 0,008 | 0,597 ± 0,025 | -0,374 | 0,924 ± 0,015 | 0,501 ± 0,082 | -0,423 | 0,555 | 0,471 | 0,95 ms |
+| ResNet50 (3 seeds) | 0,976 ± 0,008 | **0,610 ± 0,016** | **-0,365** | 0,933 ± 0,017 | 0,487 ± 0,048 | -0,446 | 0,582 | 0,429 | 2,64 ms |
+| EfficientNet-B0 (3 seeds) | 0,978 ± 0,001 | 0,607 ± 0,011 | -0,372 | 0,942 ± 0,002 | 0,464 ± 0,043 | -0,478 | 0,558 | 0,402 | 1,41 ms |
+
+Constats :
+- **Forte dégradation inter-jeux (~37 points d'AP)** : les trois architectures pré-entraînées passent d'environ **0,970–0,978** d'AP sur D-Fire à **0,597–0,610** sur FIgLib (contre une base aléatoire à 0,505). Le Simple CNN tombe à **0,498** d'AP (niveau aléatoire) : son F1 de 0,566 au seuil 0,5 vient uniquement du fait qu'il déclenche des fausses alertes sur **68,3 %** des images avant éclosion.
+- **Seuil mal calibré entre domaines** : sur `efficientnet_b0_seed42`, utiliser le seuil choisi sur la validation D-Fire (`0,0183`) au lieu de `0,5` fait passer le rappel FIgLib de 0,350 à 0,814 et le F1 de 0,426 à **0,631**, au prix de plus de fausses alertes (d'où la règle de persistance de la Phase 8).
+- **ResNet50 et MobileNetV3 résistent légèrement mieux au transfert brut** que EfficientNet-B0 au seuil fixe `0,5`, mais avec une variabilité inter-seeds marquée.
+
+#### 3. Robustesse par caméra et séparation *domain shift* vs *caméras jamais vues*
+
+Sur les **84 caméras FIgLib** évaluées avec `efficientnet_b0_seed42` (seuil 0,5), les performances varient fortement d'un site à l'autre : **F1 moyen = 0,261 ± 0,286** (médiane 0,120, min 0,000, max 0,822 ; taux moyen de FP avant éclosion = 22,6 %, rappel moyen = 28,7 %).
+
+Pour isoler la part due au changement de jeu de données (D-Fire → FIgLib) de celle due aux nouvelles caméras, `efficientnet_b0_seed42` a été fine-tuné 4 époques sur **21 sites FIgLib** (6 675 images) et évalué sur **9 sites totalement absents de l'entraînement** (3 328 images, 43 séquences) :
+
+| Régime d'évaluation (EfficientNet-B0 seed 42, seuil 0,5) | AP | AUC | F1 | Précision | Rappel |
+|---|---:|---:|---:|---:|---:|
+| D-Fire (test classique, référence) | 0,978 | 0,981 | 0,939 | 0,945 | 0,933 |
+| D-Fire → FIgLib sans adaptation (9 sites jamais vus) | 0,633 | 0,584 | 0,487 | 0,569 | 0,426 |
+| FIgLib fine-tuné (21 sites) → séquences inédites sur **sites vus** | 0,732 | 0,669 | 0,596 | 0,674 | 0,535 |
+| FIgLib fine-tuné (21 sites) → **9 sites jamais vus** | **0,732** | **0,698** | **0,652** | 0,619 | 0,688 |
+
+Un court fine-tuning sur FIgLib fait gagner **+9,8 points d'AP** et **+16,4 points de F1** sur les 9 sites jamais vus, et **aucune dégradation d'AP n'est observée entre sites vus (0,732) et sites jamais vus (0,732)**. La perte par rapport à D-Fire provient donc principalement du **décalage de domaine** entre jeux de données, et non d'un surapprentissage au décor d'une caméra précise.
+
+#### 4. Limites identifiées (`results/phase9/figlib_by_conditions.csv`)
+
+- **Qualité et type de caméra** : les modèles entraînés sur des images RGB (D-Fire) perdent presque toute sensibilité sur les caméras monochromes **`mobo-m`** (10 séquences, 837 images : rappel **0,048** pour EfficientNet-B0 s42 et **0,034** pour ResNet50 s42 au seuil 0,5) ainsi que sur **`iqeye`** (3 séquences : AP 0,471–0,532).
+- **Heure de la journée et luminosité** : la **matinée (05h–11h)** est la tranche la plus difficile (**AP = 0,398** pour EfficientNet-B0 s42, contre **0,639** entre 11h et 17h) à cause de la brume matinale et du soleil bas. La **nuit (21h–05h)** ou les scènes sombres (`luma < 60`) produisent quasi zéro fausse alerte (`fp_rate = 0,000`), mais un rappel très faible au seuil 0,5 (**0,086** la nuit), le modèle ne reconnaissant pas la texture de fumée dans l'obscurité même en présence de lueurs de feu.
+- **Conditions météo et visuelles (nuages, brume, saletés sur l'optique)** : avant éclosion (`offset < 0`), `efficientnet_b0_seed42` déclenche **30,0 %** de faux positifs (48,0 % pour ResNet50 s42), surtout sous contraste moyen (`38,2 %`) en présence de cumulus bas, de brume d'horizon ou de taches sur le dôme de la caméra (`error_examples_figlib.png`).
+- **Taille précoce du panache** : dans FIgLib (caméras grand angle en montagne), le rappel d'EfficientNet-B0 s42 passe de **29,5 %** dans les 5 premières minutes (`0–300s`) à **36,5 %** après 15 minutes (`> 900s`) ; la fumée naissante reste très petite face aux gros plans de D-Fire.
+
+**Fichiers produits (`notebooks/phase9_robustness.ipynb`, `src/phase9_robustness.py`, `results/phase9/`) :**
+- `dfire_vs_figlib_runs.csv`, `dfire_vs_figlib_summary.csv`, `figlib_by_camera.csv`, `figlib_by_conditions.csv`, `phase9_summary.json`, `unseen_sites_experiment.json`
+- `dfire_vs_figlib_comparison.png`, `figlib_pr_and_confusion.png`, `performance_by_camera.png`, `limits_analysis.png`, `error_examples_figlib.png`, `unseen_sites_comparison.png`
+
+---
+
 ### Limites connues
 
-- D-Fire ne permet pas de tester sur des **caméras jamais vues** (pas d'identifiant de caméra) : cette exigence sera traitée avec FIgLib (Phase 9).
+- D-Fire ne permet pas de tester sur des **caméras jamais vues** (pas d'identifiant de caméra) : cette exigence a été traitée en Phase 9 avec FIgLib (test inter-jeux sur 84 caméras et split strict par site).
 - 470 images du train (≈ 2,7 %) ont été retirées comme tampon autour des tranches de validation.
 
 ---
@@ -539,10 +595,10 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 ### Phase 9 — Robustesse (caméras jamais vues)
 
-- ⬜ Test sur des caméras / sites absents de l'entraînement
-- ⬜ Mesurer la dégradation de performance par rapport au test classique
-- ⬜ Test inter-jeux de données (ex. entraîner sur D-Fire, tester sur FIgLib)
-- ⬜ Discuter des limites (conditions météo, heure de la journée, qualité de caméra)
+- ✅ Test sur des caméras / sites absents de l'entraînement (84 caméras / 30 sites FIgLib + split intra-FIgLib 21 sites train/val vs 9 sites jamais vus)
+- ✅ Mesurer la dégradation de performance par rapport au test classique (D-Fire vs FIgLib pour les 10 runs + décomposition domain shift vs sites jamais vus)
+- ✅ Test inter-jeux de données (entraîner sur D-Fire, tester sur FIgLib : `src/phase9_robustness.py`, `notebooks/phase9_robustness.ipynb`)
+- ✅ Discuter des limites (type de caméra `mobo-c`/`mobo-m`/`iqeye`, heure de la journée, luminosité, contraste/brume, âge du panache)
 
 ### Phase 10 — Livrables
 
@@ -566,9 +622,11 @@ smoke-detection-ulaval/
 │   ├── prepare_dfire.py   # Indexation de D-Fire + splits → data/metadata.csv
 │   ├── data.py            # Dataset / DataLoader
 │   ├── models.py          # Définition des modèles
-│   ├── train.py           # Entraînement
-│   └── evaluate.py        # Métriques et évaluation
-└── data/                  # (ignoré par git) données brutes, metadata.csv, audits
+│   ├── train.py               # Entraînement
+│   ├── evaluate.py            # Métriques et évaluation
+│   ├── inference_figlib.py    # Phase 7 : inférence sur séquences FIgLib
+│   └── phase9_robustness.py   # Phase 9 : robustesse caméras jamais vues (D-Fire → FIgLib)
+└── data/                      # (ignoré par git) données brutes, metadata.csv, audits
 ```
 
 ## Installation

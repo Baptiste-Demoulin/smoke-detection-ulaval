@@ -1,0 +1,5 @@
+arch,arch_label,n_seeds,dfire_ap_mean,dfire_ap_std,dfire_f1_mean,dfire_f1_std,dfire_auc_mean,dfire_auc_std,figlib_ap_mean,figlib_ap_std,figlib_f1_mean,figlib_f1_std,figlib_auc_mean,figlib_auc_std,figlib_precision_mean,figlib_precision_std,figlib_recall_mean,figlib_recall_std,delta_ap_mean,delta_ap_std,delta_f1_mean,delta_f1_std,delta_auc_mean,delta_auc_std,ms_per_image_mean,ms_per_image_std
+simple_cnn,Simple CNN,1,0.8804,0.0,0.8261,0.0,0.9005,0.0,0.4981,0.0,0.566,0.0,0.4916,0.0,0.4964,0.0,0.6583,0.0,-0.3824,0.0,-0.2601,0.0,-0.4088,0.0,1.595,0.0
+mobilenet_v3,MobileNetV3,3,0.9704,0.0083,0.9239,0.0152,0.9748,0.0088,0.5968,0.0248,0.5005,0.082,0.5603,0.017,0.5551,0.0168,0.4707,0.1351,-0.3736,0.0214,-0.4234,0.0893,-0.4145,0.0137,0.9487,0.5138
+resnet50,ResNet50,3,0.9756,0.008,0.9327,0.0169,0.9791,0.0062,0.6103,0.0155,0.4872,0.0478,0.5685,0.0165,0.5818,0.0454,0.429,0.0947,-0.3654,0.011,-0.4455,0.036,-0.4107,0.0145,2.6437,0.2662
+efficientnet_b0,EfficientNet-B0,3,0.9781,0.0009,0.9417,0.0023,0.9814,0.0006,0.6065,0.0114,0.464,0.0433,0.5598,0.0097,0.5578,0.028,0.4018,0.073,-0.3716,0.0106,-0.4778,0.0416,-0.4217,0.0091,1.4063,0.4882
