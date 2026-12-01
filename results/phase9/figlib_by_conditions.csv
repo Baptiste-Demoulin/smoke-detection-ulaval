@@ -1,0 +1,91 @@
+dimension,subgroup,model,n_images,n_sequences,pct_smoke,ap,auc,f1,precision,recall,fp_rate
+Type de caméra,iqeye,simple_cnn_seed42,243,3,0.5062,0.7102,0.6505,0.6721,0.5062,1.0,1.0
+Type de caméra,iqeye,mobilenet_v3_seed42,243,3,0.5062,0.4711,0.4804,0.0144,0.0625,0.0081,0.125
+Type de caméra,iqeye,resnet50_seed42,243,3,0.5062,0.4887,0.4889,0.4098,0.5122,0.3415,0.3333
+Type de caméra,iqeye,efficientnet_b0_seed42,243,3,0.5062,0.5323,0.4781,0.1053,0.7,0.0569,0.025
+Type de caméra,iqeye,efficientnet_b0_ens3,243,3,0.5062,0.5542,0.5157,0.3915,0.5606,0.3008,0.2417
+Type de caméra,mobo,simple_cnn_seed42,233,3,0.5021,0.527,0.3709,0.6686,0.5021,1.0,1.0
+Type de caméra,mobo,mobilenet_v3_seed42,233,3,0.5021,0.6205,0.6228,0.6438,0.6466,0.641,0.3534
+Type de caméra,mobo,resnet50_seed42,233,3,0.5021,0.7342,0.7055,0.6348,0.646,0.6239,0.3448
+Type de caméra,mobo,efficientnet_b0_seed42,233,3,0.5021,0.6897,0.6314,0.4141,0.5062,0.3504,0.3448
+Type de caméra,mobo,efficientnet_b0_ens3,233,3,0.5021,0.7256,0.6974,0.4141,0.5062,0.3504,0.3448
+Type de caméra,mobo-c,simple_cnn_seed42,10420,134,0.5042,0.4913,0.4916,0.57,0.4935,0.6745,0.7042
+Type de caméra,mobo-c,mobilenet_v3_seed42,10420,134,0.5042,0.6316,0.5849,0.565,0.5522,0.5784,0.477
+Type de caméra,mobo-c,resnet50_seed42,10420,134,0.5042,0.612,0.5617,0.5498,0.5274,0.5742,0.5232
+Type de caméra,mobo-c,efficientnet_b0_seed42,10420,134,0.5042,0.6046,0.553,0.448,0.5423,0.3816,0.3275
+Type de caméra,mobo-c,efficientnet_b0_ens3,10420,134,0.5042,0.6178,0.5667,0.4842,0.5506,0.4321,0.3587
+Type de caméra,mobo-m,simple_cnn_seed42,837,10,0.5209,0.5455,0.5207,0.3733,0.5797,0.2752,0.217
+Type de caméra,mobo-m,mobilenet_v3_seed42,837,10,0.5209,0.6751,0.5857,0.3234,0.8529,0.1995,0.0374
+Type de caméra,mobo-m,resnet50_seed42,837,10,0.5209,0.6455,0.5399,0.0665,1.0,0.0344,0.0
+Type de caméra,mobo-m,efficientnet_b0_seed42,837,10,0.5209,0.6453,0.6581,0.0907,0.7778,0.0482,0.015
+Type de caméra,mobo-m,efficientnet_b0_ens3,837,10,0.5209,0.6474,0.6517,0.0708,1.0,0.0367,0.0
+Luminosité,Sombre / Nuit (<60),simple_cnn_seed42,559,9,0.5081,0.5764,0.5293,0.29,0.5,0.2042,0.2109
+Luminosité,Sombre / Nuit (<60),mobilenet_v3_seed42,559,9,0.5081,0.7918,0.7711,0.522,0.8492,0.3768,0.0691
+Luminosité,Sombre / Nuit (<60),resnet50_seed42,559,9,0.5081,0.5581,0.5131,0.2674,0.5556,0.1761,0.1455
+Luminosité,Sombre / Nuit (<60),efficientnet_b0_seed42,559,9,0.5081,0.7769,0.722,0.1192,1.0,0.0634,0.0
+Luminosité,Sombre / Nuit (<60),efficientnet_b0_ens3,559,9,0.5081,0.8124,0.7523,0.2683,1.0,0.1549,0.0
+Luminosité,Normale (60-140),simple_cnn_seed42,10879,144,0.5048,0.4974,0.4891,0.5711,0.4934,0.6777,0.7093
+Luminosité,Normale (60-140),mobilenet_v3_seed42,10879,144,0.5048,0.6201,0.5711,0.5488,0.5499,0.5477,0.457
+Luminosité,Normale (60-140),resnet50_seed42,10879,144,0.5048,0.6094,0.5606,0.5412,0.5308,0.5521,0.4975
+Luminosité,Normale (60-140),efficientnet_b0_seed42,10879,144,0.5048,0.5999,0.5459,0.4327,0.5386,0.3616,0.3158
+Luminosité,Normale (60-140),efficientnet_b0_ens3,10879,144,0.5048,0.6103,0.5556,0.4671,0.5441,0.4091,0.3495
+Luminosité,Claire / Soleil (>=140),simple_cnn_seed42,295,5,0.522,0.5253,0.5756,0.6889,0.6019,0.8052,0.5816
+Luminosité,Claire / Soleil (>=140),mobilenet_v3_seed42,295,5,0.522,0.6646,0.6126,0.5898,0.617,0.5649,0.383
+Luminosité,Claire / Soleil (>=140),resnet50_seed42,295,5,0.522,0.5638,0.5041,0.461,0.5078,0.4221,0.4468
+Luminosité,Claire / Soleil (>=140),efficientnet_b0_seed42,295,5,0.522,0.6475,0.6098,0.5303,0.6364,0.4545,0.2837
+Luminosité,Claire / Soleil (>=140),efficientnet_b0_ens3,295,5,0.522,0.6352,0.6219,0.5489,0.6518,0.474,0.2766
+Contraste (brume/visibilité),Faible contraste (<35),simple_cnn_seed42,626,10,0.4601,0.4903,0.5768,0.405,0.5,0.3403,0.2899
+Contraste (brume/visibilité),Faible contraste (<35),mobilenet_v3_seed42,626,10,0.4601,0.7007,0.7096,0.5297,0.6793,0.434,0.1746
+Contraste (brume/visibilité),Faible contraste (<35),resnet50_seed42,626,10,0.4601,0.6054,0.609,0.3877,0.5301,0.3056,0.2308
+Contraste (brume/visibilité),Faible contraste (<35),efficientnet_b0_seed42,626,10,0.4601,0.666,0.6689,0.2832,0.9412,0.1667,0.0089
+Contraste (brume/visibilité),Faible contraste (<35),efficientnet_b0_ens3,626,10,0.4601,0.7005,0.6942,0.3466,0.9531,0.2118,0.0089
+Contraste (brume/visibilité),Contraste moyen (35-55),simple_cnn_seed42,5410,89,0.4891,0.4672,0.4687,0.5846,0.475,0.76,0.8043
+Contraste (brume/visibilité),Contraste moyen (35-55),mobilenet_v3_seed42,5410,89,0.4891,0.6437,0.601,0.5711,0.5265,0.624,0.5373
+Contraste (brume/visibilité),Contraste moyen (35-55),resnet50_seed42,5410,89,0.4891,0.6193,0.582,0.5719,0.5271,0.6251,0.5369
+Contraste (brume/visibilité),Contraste moyen (35-55),efficientnet_b0_seed42,5410,89,0.4891,0.5966,0.5531,0.4649,0.5149,0.4237,0.3821
+Contraste (brume/visibilité),Contraste moyen (35-55),efficientnet_b0_ens3,5410,89,0.4891,0.6084,0.5643,0.4858,0.5236,0.4531,0.3947
+Contraste (brume/visibilité),Fort contraste (>=55),simple_cnn_seed42,5697,95,0.5259,0.546,0.5059,0.5582,0.5226,0.5991,0.6072
+Contraste (brume/visibilité),Fort contraste (>=55),mobilenet_v3_seed42,5697,95,0.5259,0.6094,0.5598,0.5269,0.59,0.476,0.3669
+Contraste (brume/visibilité),Fort contraste (>=55),resnet50_seed42,5697,95,0.5259,0.5926,0.533,0.4998,0.535,0.469,0.4521
+Contraste (brume/visibilité),Fort contraste (>=55),efficientnet_b0_seed42,5697,95,0.5259,0.6073,0.5419,0.3949,0.5703,0.3021,0.2525
+Contraste (brume/visibilité),Fort contraste (>=55),efficientnet_b0_ens3,5697,95,0.5259,0.6131,0.5495,0.4481,0.5714,0.3685,0.3066
+Heure locale (Californie),Journée (11h-17h),simple_cnn_seed42,8162,121,0.5212,0.5151,0.4971,0.6119,0.5212,0.7409,0.741
+Heure locale (Californie),Journée (11h-17h),mobilenet_v3_seed42,8162,121,0.5212,0.6581,0.5869,0.5794,0.5657,0.5938,0.4962
+Heure locale (Californie),Journée (11h-17h),resnet50_seed42,8162,121,0.5212,0.635,0.5624,0.5489,0.539,0.5592,0.5207
+Heure locale (Californie),Journée (11h-17h),efficientnet_b0_seed42,8162,121,0.5212,0.6388,0.5658,0.4876,0.566,0.4283,0.3575
+Heure locale (Californie),Journée (11h-17h),efficientnet_b0_ens3,8162,121,0.5212,0.646,0.5742,0.5177,0.5692,0.4748,0.3912
+Heure locale (Californie),Matin (05h-11h),simple_cnn_seed42,2381,39,0.4078,0.3929,0.467,0.4287,0.3602,0.5294,0.6475
+Heure locale (Californie),Matin (05h-11h),mobilenet_v3_seed42,2381,39,0.4078,0.4709,0.5512,0.4512,0.4524,0.4501,0.3752
+Heure locale (Californie),Matin (05h-11h),resnet50_seed42,2381,39,0.4078,0.4503,0.5376,0.4858,0.4438,0.5366,0.4631
+Heure locale (Californie),Matin (05h-11h),efficientnet_b0_seed42,2381,39,0.4078,0.3981,0.496,0.2287,0.3684,0.1658,0.1957
+Heure locale (Californie),Matin (05h-11h),efficientnet_b0_ens3,2381,39,0.4078,0.4245,0.516,0.3015,0.4179,0.2358,0.2262
+Heure locale (Californie),Nuit (21h-05h),simple_cnn_seed42,315,5,0.6254,0.6688,0.484,0.3959,0.6042,0.2944,0.322
+Heure locale (Californie),Nuit (21h-05h),mobilenet_v3_seed42,315,5,0.6254,0.7919,0.6579,0.5473,0.8182,0.4112,0.1525
+Heure locale (Californie),Nuit (21h-05h),resnet50_seed42,315,5,0.6254,0.6645,0.4567,0.1991,0.9167,0.1117,0.0169
+Heure locale (Californie),Nuit (21h-05h),efficientnet_b0_seed42,315,5,0.6254,0.8464,0.7565,0.1589,1.0,0.0863,0.0
+Heure locale (Californie),Nuit (21h-05h),efficientnet_b0_ens3,315,5,0.6254,0.8639,0.7423,0.3515,1.0,0.2132,0.0
+Heure locale (Californie),Soir / Crépuscule (17h-21h),simple_cnn_seed42,875,17,0.5806,0.5689,0.5075,0.4489,0.6122,0.3543,0.3106
+Heure locale (Californie),Soir / Crépuscule (17h-21h),mobilenet_v3_seed42,875,17,0.5806,0.7305,0.656,0.442,0.7633,0.311,0.1335
+Heure locale (Californie),Soir / Crépuscule (17h-21h),resnet50_seed42,875,17,0.5806,0.7492,0.6297,0.5448,0.7075,0.4429,0.2534
+Heure locale (Californie),Soir / Crépuscule (17h-21h),efficientnet_b0_seed42,875,17,0.5806,0.6219,0.5551,0.2277,0.5211,0.1457,0.1853
+Heure locale (Californie),Soir / Crépuscule (17h-21h),efficientnet_b0_ens3,875,17,0.5806,0.6355,0.5645,0.2229,0.4966,0.1437,0.2016
+Phase temporelle,Avant éclosion (<0s),simple_cnn_seed42,5803,150,0.0,,,,,,0.6826
+Phase temporelle,Avant éclosion (<0s),mobilenet_v3_seed42,5803,150,0.0,,,,,,0.4368
+Phase temporelle,Avant éclosion (<0s),resnet50_seed42,5803,150,0.0,,,,,,0.4796
+Phase temporelle,Avant éclosion (<0s),efficientnet_b0_seed42,5803,150,0.0,,,,,,0.3
+Phase temporelle,Avant éclosion (<0s),efficientnet_b0_ens3,5803,150,0.0,,,,,,0.3312
+Phase temporelle,Développement (5-15 min),simple_cnn_seed42,1467,150,1.0,,,,,0.6592,
+Phase temporelle,Développement (5-15 min),mobilenet_v3_seed42,1467,150,1.0,,,,,0.5119,
+Phase temporelle,Développement (5-15 min),resnet50_seed42,1467,150,1.0,,,,,0.4922,
+Phase temporelle,Développement (5-15 min),efficientnet_b0_seed42,1467,150,1.0,,,,,0.3449,
+Phase temporelle,Développement (5-15 min),efficientnet_b0_ens3,1467,150,1.0,,,,,0.377,
+Phase temporelle,Panache établi (>15 min),simple_cnn_seed42,3611,150,1.0,,,,,0.6544,
+Phase temporelle,Panache établi (>15 min),mobilenet_v3_seed42,3611,150,1.0,,,,,0.5749,
+Phase temporelle,Panache établi (>15 min),resnet50_seed42,3611,150,1.0,,,,,0.5611,
+Phase temporelle,Panache établi (>15 min),efficientnet_b0_seed42,3611,150,1.0,,,,,0.3647,
+Phase temporelle,Panache établi (>15 min),efficientnet_b0_ens3,3611,150,1.0,,,,,0.4265,
+Phase temporelle,Éclosion précoce (0-5 min),simple_cnn_seed42,852,150,1.0,,,,,0.6737,
+Phase temporelle,Éclosion précoce (0-5 min),mobilenet_v3_seed42,852,150,1.0,,,,,0.4401,
+Phase temporelle,Éclosion précoce (0-5 min),resnet50_seed42,852,150,1.0,,,,,0.4683,
+Phase temporelle,Éclosion précoce (0-5 min),efficientnet_b0_seed42,852,150,1.0,,,,,0.2946,
+Phase temporelle,Éclosion précoce (0-5 min),efficientnet_b0_ens3,852,150,1.0,,,,,0.3181,
