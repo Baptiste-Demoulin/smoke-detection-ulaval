@@ -58,7 +58,7 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 | 7 | Détection précoce sur séquences (FIgLib) | ✅ |
 | 8 | Réduction des fausses alertes | ✅ |
 | 9 | Robustesse (caméras jamais vues) | ✅ |
-| 10 | Livrables : rapport, présentation, reproductibilité | ⬜ |
+| 10 | Livrables : affiche A0, figures, présentation orale (5 min) | 🟡 |
 
 ---
 
@@ -553,7 +553,7 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 - ⬜ *(Optionnel)* **EfficientNet-B3**
 - 🟡 Stratégie de fine-tuning : learning rate différencié (`--lr-backbone`) et gel initial (`--freeze-epochs`) implémentés ; dégel progressif par couches à décider
 - ⬜ Petite recherche d'hyperparamètres (learning rate, batch size, augmentation), identique pour tous les modèles
-- 🟡 Mesurer taille, nombre de paramètres et temps d'inférence de chaque modèle (paramètres ✅ ; temps d'inférence ⬜)
+- ✅ Mesurer taille, nombre de paramètres et temps d'inférence de chaque modèle (paramètres ✅ ; temps d'inférence MPS mesuré en Phase 9 : `0,95 ms/img` MobileNetV3, `1,41 ms/img` EfficientNet-B0, `2,64 ms/img` ResNet50, `1,60 ms/img` Simple CNN)
 
 ### Phase 5 — Évaluation et protocole équitable
 
@@ -563,7 +563,7 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 - ✅ Courbe précision-rappel (et AP)
 - ✅ Plusieurs seeds et moyenne ± écart-type pour juger si les écarts entre modèles sont significatifs (seeds 42, 1, 2 ; voir [comparaison sur 3 seeds](#comparaison-sur-3-seeds-42-1-2))
 - ⬜ *(À envisager)* Arrêt anticipé moins sensible au bruit de la validation (patience plus grande ou critère lissé) : 2 runs sur 9 se sont arrêtés à l'époque 6
-- 🟡 Tableau comparatif des modèles (moyenne ± écart-type sur 3 seeds dans [Avancement et résultats](#avancement-et-résultats) ; manque la vitesse d'inférence)
+- ✅ Tableau comparatif des modèles (moyenne ± écart-type sur 3 seeds dans [Avancement et résultats](#avancement-et-résultats) + vitesse d'inférence en Phase 9)
 
 ### Phase 6 — Analyse des erreurs et explicabilité
 
@@ -602,11 +602,13 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 ### Phase 10 — Livrables
 
-- ⬜ Nettoyage du code, docstrings, scripts reproductibles (`python -m src.train --config ...`)
-- ⬜ README final : installation, utilisation, résultats
-- ⬜ Figures et tableaux finaux (comparaison, PR, Grad-CAM, délais de détection)
-- ⬜ Rapport écrit (contexte, méthode, résultats, discussion, limites)
-- ⬜ Présentation / soutenance
+*(Consignes mises à jour : évaluation sur **affiche A0 + présentation orale de 5 minutes**, sans rapport écrit ni PowerPoint.)*
+
+- 🟡 Nettoyage du code, docstrings, scripts reproductibles (`src/phase9_robustness.py`, `src/generate_poster_figures.py`)
+- ✅ README mis à jour : installation, utilisation, résultats complets (Phases 0 à 9)
+- ✅ Figures finales 300 DPI pour l'affiche A0 (`python -m src.generate_poster_figures` → `results/poster_figures/`)
+- ✅ Maquette d'affiche créée sur Google Slides ([voir l'affiche Google Slides](https://docs.google.com/presentation/d/1GrqCm1KInXu0wiCCiPZfKIERuZBEwaOTSXCraLZiAdk/edit#slide=id.p)) ; trame orale 5 min ajoutée dans les notes du présentateur *(à adapter au format A0 exact si imprimé en portrait)*
+- ⬜ Présentation orale / soutenance (5 min)
 - ⬜ *(Bonus)* Démo : script ou petite application qui prend une image ou une vidéo et affiche l'alerte
 
 ---
@@ -618,15 +620,19 @@ smoke-detection-ulaval/
 ├── README.md
 ├── requirements.txt
 ├── src/
-│   ├── audit_dfire.py     # Audit de D-Fire (classes, résolutions, doublons…)
-│   ├── prepare_dfire.py   # Indexation de D-Fire + splits → data/metadata.csv
-│   ├── data.py            # Dataset / DataLoader
-│   ├── models.py          # Définition des modèles
-│   ├── train.py               # Entraînement
-│   ├── evaluate.py            # Métriques et évaluation
-│   ├── inference_figlib.py    # Phase 7 : inférence sur séquences FIgLib
-│   └── phase9_robustness.py   # Phase 9 : robustesse caméras jamais vues (D-Fire → FIgLib)
-└── data/                      # (ignoré par git) données brutes, metadata.csv, audits
+│   ├── audit_dfire.py             # Audit de D-Fire (classes, résolutions, doublons…)
+│   ├── prepare_dfire.py           # Indexation de D-Fire + splits → data/metadata.csv
+│   ├── resize_dfire.py            # Redimensionnement des images D-Fire (320 px)
+│   ├── data.py                    # Dataset / DataLoader
+│   ├── models.py                  # Définition des modèles
+│   ├── train.py                   # Entraînement
+│   ├── evaluate.py                # Métriques et évaluation
+│   ├── inference_figlib.py        # Phase 7 : inférence sur séquences FIgLib
+│   ├── phase9_robustness.py       # Phase 9 : robustesse caméras jamais vues (D-Fire → FIgLib)
+│   └── generate_poster_figures.py # Phase 10 : figures 300 DPI pour l'affiche A0
+├── notebooks/                     # Notebooks d'analyse et d'expérimentation (Phases 2, 6, 7, 8, 9)
+├── results/                       # Checkpoints (best.pt), métriques et figures (dont poster_figures/)
+└── data/                          # (ignoré par git) données brutes, metadata.csv, audits
 ```
 
 ## Installation
