@@ -246,3 +246,10 @@ env/
 # --- Notes locales de Claude (reprise de contexte) ---
 CONTEXTE_CLAUDE.md
 .claude/
+
+# --- Affiche LaTeX : fichiers de compilation ---
+affiche/*.aux
+affiche/*.fdb_latexmk
+affiche/*.fls
+affiche/*.out
+affiche/*.synctex.gz
