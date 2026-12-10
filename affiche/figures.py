@@ -1,4 +1,4 @@
-"""Figures de l'affiche A1, générées à leur taille réelle d'impression.
+"""Figures de l'affiche A1 finale, générées à leur taille réelle d'impression.
 
 Lit les résultats dans results/ et écrit dans affiche/fig/.
 Usage : python affiche/figures.py
@@ -68,19 +68,23 @@ def sauver(fig, nom):
 
 
 def labo():
-    """AP et F1 sur D-Fire test, moyenne et écart-type sur 3 graines."""
+    """AP et F1 sur D-Fire test, moyenne et écart-type sur 3 graines (sans barre d'erreur pour CNN simple)."""
     df = pd.read_csv(REPO / "results/phase9/dfire_vs_figlib_summary.csv").set_index("arch").loc[ORDRE]
     fig, ax = plt.subplots(figsize=(W_HALF, H_FIG))
     x = np.arange(len(ORDRE))
     w = 0.38
-    ax.bar(x - w / 2, df.dfire_ap_mean, w, yerr=df.dfire_ap_std, capsize=5, color=VERT, label="AP")
-    ax.bar(x + w / 2, df.dfire_f1_mean, w, yerr=df.dfire_f1_std, capsize=5, color=VERT_CLAIR, label="F1 (seuil 0,5)")
+    ap_err = np.where(df.n_seeds > 1, df.dfire_ap_std, np.nan)
+    f1_err = np.where(df.n_seeds > 1, df.dfire_f1_std, np.nan)
+    ax.bar(x - w / 2, df.dfire_ap_mean, w, yerr=ap_err, capsize=5, color=VERT, label="AP")
+    ax.bar(x + w / 2, df.dfire_f1_mean, w, yerr=f1_err, capsize=5, color=VERT_CLAIR, label="F1 (seuil 0,5)")
     for i, a in enumerate(ORDRE):
         gras = "bold" if a == "efficientnet_b0" else "normal"
         coul = VERT if a == "efficientnet_b0" else "black"
-        ax.text(i - w / 2, df.dfire_ap_mean[a] + df.dfire_ap_std[a] + 0.006, f"{df.dfire_ap_mean[a]:.3f}".replace(".", ","),
+        std_ap = df.dfire_ap_std[a] if df.n_seeds[a] > 1 else 0.0
+        std_f1 = df.dfire_f1_std[a] if df.n_seeds[a] > 1 else 0.0
+        ax.text(i - w / 2, df.dfire_ap_mean[a] + std_ap + 0.006, f"{df.dfire_ap_mean[a]:.3f}".replace(".", ","),
                 ha="center", va="bottom", fontsize=15, fontweight=gras, color=coul)
-        ax.text(i + w / 2, df.dfire_f1_mean[a] + df.dfire_f1_std[a] + 0.006, f"{df.dfire_f1_mean[a]:.3f}".replace(".", ","),
+        ax.text(i + w / 2, df.dfire_f1_mean[a] + std_f1 + 0.006, f"{df.dfire_f1_mean[a]:.3f}".replace(".", ","),
                 ha="center", va="bottom", fontsize=15, fontweight=gras, color=coul)
     ax.set_xticks(x, [NOM[a] for a in ORDRE])
     ax.get_xticklabels()[-1].set_fontweight("bold")
@@ -94,17 +98,21 @@ def labo():
 
 
 def chute():
-    """AP D-Fire contre AP FIgLib par architecture."""
+    """AP D-Fire contre AP FIgLib par architecture (sans barre d'erreur pour CNN simple)."""
     df = pd.read_csv(REPO / "results/phase9/dfire_vs_figlib_summary.csv").set_index("arch").loc[ORDRE]
     fig, ax = plt.subplots(figsize=(W_HALF, H_FIG))
     x = np.arange(len(ORDRE))
     w = 0.38
-    ax.bar(x - w / 2, df.dfire_ap_mean, w, yerr=df.dfire_ap_std, capsize=5, color=VERT, label="D-Fire (test)")
-    ax.bar(x + w / 2, df.figlib_ap_mean, w, yerr=df.figlib_ap_std, capsize=5, color=ORANGE, label="FIgLib (84 caméras)")
+    d_err = np.where(df.n_seeds > 1, df.dfire_ap_std, np.nan)
+    f_err = np.where(df.n_seeds > 1, df.figlib_ap_std, np.nan)
+    ax.bar(x - w / 2, df.dfire_ap_mean, w, yerr=d_err, capsize=5, color=VERT, label="D-Fire (test)")
+    ax.bar(x + w / 2, df.figlib_ap_mean, w, yerr=f_err, capsize=5, color=ORANGE, label="FIgLib (84 caméras)")
     for i, a in enumerate(ORDRE):
-        ax.text(i - w / 2, df.dfire_ap_mean[a] + df.dfire_ap_std[a] + 0.015, f"{df.dfire_ap_mean[a]:.2f}".replace(".", ","),
+        std_d = df.dfire_ap_std[a] if df.n_seeds[a] > 1 else 0.0
+        std_f = df.figlib_ap_std[a] if df.n_seeds[a] > 1 else 0.0
+        ax.text(i - w / 2, df.dfire_ap_mean[a] + std_d + 0.015, f"{df.dfire_ap_mean[a]:.2f}".replace(".", ","),
                 ha="center", va="bottom", fontsize=15)
-        ax.text(i + w / 2, df.figlib_ap_mean[a] + df.figlib_ap_std[a] + 0.015, f"{df.figlib_ap_mean[a]:.2f}".replace(".", ","),
+        ax.text(i + w / 2, df.figlib_ap_mean[a] + std_f + 0.015, f"{df.figlib_ap_mean[a]:.2f}".replace(".", ","),
                 ha="center", va="bottom", fontsize=15, fontweight="bold", color="#8A4A0E")
     ax.axhline(0.5, color="black", linestyle=":", linewidth=1.3)
     ax.text(3.97, 0.51, "hasard", ha="right", va="bottom", fontsize=15)
@@ -183,15 +191,20 @@ def persistance():
 
 def photos():
     """Une image D-Fire et une image FIgLib, même hauteur, côte à côte."""
-    dfire = Image.open(REPO / "data/raw/dfire_full/dataset/D-Fire/test/images/WEB11000.jpg").convert("RGB")
-    # Image FIgLib extraite de la planche d'erreurs (caméra lp-n-mobo-c, avant éclosion)
-    planche = Image.open(REPO / "results/phase9/error_examples_figlib.png").convert("RGB")
-    figlib = planche.crop((579, 152, 1114, 508))
-    h = 360
-    dfire = dfire.resize((round(dfire.width * h / dfire.height), h), Image.LANCZOS)
-    figlib = figlib.resize((round(figlib.width * h / figlib.height), h), Image.LANCZOS)
-    dfire.save(OUT / "photo_dfire.png")
-    figlib.save(OUT / "photo_figlib.png")
+    dfire_src = REPO / "data/raw/dfire_full/dataset/D-Fire/test/images/WEB11000.jpg"
+    if dfire_src.exists():
+        dfire = Image.open(dfire_src).convert("RGB")
+        h = 360
+        dfire = dfire.resize((round(dfire.width * h / dfire.height), h), Image.LANCZOS)
+        dfire.save(OUT / "photo_dfire.png")
+
+    planche_src = REPO / "results/phase9/error_examples_figlib.png"
+    if planche_src.exists():
+        planche = Image.open(planche_src).convert("RGB")
+        figlib = planche.crop((579, 152, 1114, 508))
+        h = 360
+        figlib = figlib.resize((round(figlib.width * h / figlib.height), h), Image.LANCZOS)
+        figlib.save(OUT / "photo_figlib.png")
 
 
 if __name__ == "__main__":
@@ -200,4 +213,4 @@ if __name__ == "__main__":
     sites()
     persistance()
     photos()
-    print("Figures écrites dans", OUT)
+    print("Figures finales écrites dans", OUT)

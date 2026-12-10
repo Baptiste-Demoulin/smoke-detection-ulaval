@@ -243,13 +243,14 @@ env/
 # --- Jupyter / Mac ---
 .ipynb_checkpoints/
 .DS_Store
-# --- Notes locales de Claude (reprise de contexte) ---
-CONTEXTE_CLAUDE.md
-.claude/
+
+# --- Sauvegarde locale (non suivie par git) ---
+_backup_avant_nettoyage/
 
 # --- Affiche LaTeX : fichiers de compilation ---
 affiche/*.aux
 affiche/*.fdb_latexmk
 affiche/*.fls
+affiche/*.log
 affiche/*.out
 affiche/*.synctex.gz
