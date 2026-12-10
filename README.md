@@ -58,7 +58,7 @@ Détection précoce des fumées de feux de forêt par apprentissage automatique 
 | 7 | Détection précoce sur séquences (FIgLib) | ✅ |
 | 8 | Réduction des fausses alertes | ✅ |
 | 9 | Robustesse (caméras jamais vues) | ✅ |
-| 10 | Livrables : affiche A0, figures, présentation orale (5 min) | 🟡 |
+| 10 | Livrables : affiche A1 (LaTeX), figures, présentation orale (5 min) | 🟡 |
 
 ---
 
@@ -602,12 +602,12 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 
 ### Phase 10 — Livrables
 
-*(Consignes mises à jour : évaluation sur **affiche A0 + présentation orale de 5 minutes**, sans rapport écrit ni PowerPoint.)*
+*(Consignes mises à jour : évaluation sur **affiche A1 + présentation orale de 5 minutes**, sans rapport écrit ni PowerPoint.)*
 
-- 🟡 Nettoyage du code, docstrings, scripts reproductibles (`src/phase9_robustness.py`, `src/generate_poster_figures.py`)
+- 🟡 Nettoyage du code, docstrings, scripts reproductibles (`src/phase9_robustness.py`, `src/generate_poster_figures.py`, `affiche/figures.py`)
 - ✅ README mis à jour : installation, utilisation, résultats complets (Phases 0 à 9)
-- ✅ Figures finales 300 DPI pour l'affiche A0 (`python -m src.generate_poster_figures` → `results/poster_figures/`)
-- ✅ Maquette d'affiche créée sur Google Slides ([voir l'affiche Google Slides](https://docs.google.com/presentation/d/1GrqCm1KInXu0wiCCiPZfKIERuZBEwaOTSXCraLZiAdk/edit#slide=id.p)) ; trame orale 5 min ajoutée dans les notes du présentateur *(à adapter au format A0 exact si imprimé en portrait)*
+- ✅ Affiche finale réalisée en **LaTeX** au format **A1 portrait** à partir du modèle fourni par la professeure (`affiche/affiche.tex` → `affiche/affiche.pdf`, figures 300 DPI générées par `python affiche/figures.py` → `affiche/fig/`, compilation via `latexmk -pdf affiche.tex`)
+- ✅ *(Version préliminaire)* Figures 300 DPI (`python -m src.generate_poster_figures` → `results/poster_figures/`) et maquette initiale sur Google Slides ([voir la maquette Google Slides](https://docs.google.com/presentation/d/1GrqCm1KInXu0wiCCiPZfKIERuZBEwaOTSXCraLZiAdk/edit#slide=id.p)) avec trame orale 5 min dans les notes du présentateur
 - ⬜ Présentation orale / soutenance (5 min)
 - ⬜ *(Bonus)* Démo : script ou petite application qui prend une image ou une vidéo et affiche l'alerte
 
@@ -619,6 +619,12 @@ Poids ImageNet, puis fine-tuning partiel (backbone gelé → dégel progressif d
 smoke-detection-ulaval/
 ├── README.md
 ├── requirements.txt
+├── affiche/                       # Affiche finale A1 en LaTeX (modèle du cours)
+│   ├── affiche.tex                # Source LaTeX (format A1 portrait)
+│   ├── affiche.pdf                # Affiche compilée (prête à imprimer)
+│   ├── figures.py                 # Génération des figures 300 DPI à taille d'impression (→ fig/)
+│   ├── fig/                       # Figures et photos intégrées à l'affiche
+│   └── logo/                      # Logo Université Laval
 ├── src/
 │   ├── audit_dfire.py             # Audit de D-Fire (classes, résolutions, doublons…)
 │   ├── prepare_dfire.py           # Indexation de D-Fire + splits → data/metadata.csv
@@ -629,7 +635,7 @@ smoke-detection-ulaval/
 │   ├── evaluate.py                # Métriques et évaluation
 │   ├── inference_figlib.py        # Phase 7 : inférence sur séquences FIgLib
 │   ├── phase9_robustness.py       # Phase 9 : robustesse caméras jamais vues (D-Fire → FIgLib)
-│   └── generate_poster_figures.py # Phase 10 : figures 300 DPI pour l'affiche A0
+│   └── generate_poster_figures.py # Phase 10 : figures 300 DPI (maquette préliminaire)
 ├── notebooks/                     # Notebooks d'analyse et d'expérimentation (Phases 2, 6, 7, 8, 9)
 ├── results/                       # Checkpoints (best.pt), métriques et figures (dont poster_figures/)
 └── data/                          # (ignoré par git) données brutes, metadata.csv, audits
