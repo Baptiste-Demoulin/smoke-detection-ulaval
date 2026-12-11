@@ -306,7 +306,7 @@ def main(a: argparse.Namespace) -> None:
             }
 
             status = f"+{delay:.0f}s" if delay is not None else "non détecté"
-            fa_str = "  ⚠ FA avant éclosion" if fa_before else ""
+            fa_str = "  (FA avant éclosion)" if fa_before else ""
             print(f"  {model_name:35s} → {status}{fa_str}")
 
         all_results.append(seq_result)

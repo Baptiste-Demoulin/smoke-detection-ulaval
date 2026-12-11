@@ -3,9 +3,9 @@
 **Université Laval — Équipe 23**  
 Fatima Maama · Sara Laouini · Baptiste Demoulin · Antonin Biernacki
 
-> **Problématique :** Comment détecter automatiquement et rapidement les fumées de feux de forêt à partir d'images de caméras de surveillance, tout en contrôlant le taux de fausses alertes et en assurant la généralisation à des caméras jamais vues ?
+> **Problématique.** Comment détecter automatiquement et rapidement les fumées de feux de forêt à partir d'images de caméras de surveillance, tout en contrôlant le taux de fausses alertes et en assurant la généralisation à des caméras jamais vues ?
 
-📄 **Livrables principaux :**
+**Livrables principaux :**
 - **[Affiche scientifique A1 (PDF)](affiche/affiche.pdf)** — source LaTeX reproductible dans [`affiche/affiche.tex`](affiche/affiche.tex) et script des figures [`affiche/figures.py`](affiche/figures.py)
 - **[Proposition initiale du projet (PDF)](docs/proposition_projet.pdf)**
 
@@ -36,9 +36,9 @@ Fatima Maama · Sara Laouini · Baptiste Demoulin · Antonin Biernacki
 |---|---|
 | **Meilleur modèle sur D-Fire** | **EfficientNet-B0** (4,0 M paramètres, 1,41 ms/img sur Apple MPS) atteint **AP = 0,978 ± 0,001** et **F1 = 0,942 ± 0,002** sur 3 graines (+9,8 pts d'AP vs CNN simple, aussi bon que ResNet50 qui est 6× plus lourd). |
 | **Test hors domaine (84 caméras FIgLib)** | Sans adaptation, tous les réseaux pré-entraînés perdent **~37 points d'AP** (AP ≈ **0,60–0,61**) et le CNN simple tombe au niveau du hasard (AP = **0,498**). |
-| **Décalage de domaine vs caméras inédites** | Après 4 époques de fine-tuning sur 21 sites FIgLib, l'AP d'EfficientNet-B0 passe de **0,633 à 0,732**, **identique sur sites vus (0,732) et 9 sites jamais vus (0,732)** : la baisse initiale vient avant tout du *domain shift* (gros plans D-Fire vs vues grand angle lointaines FIgLib). |
+| **Décalage de domaine vs caméras inédites** | Après un fine-tuning de 4 époques sur 21 sites FIgLib, l'AP d'EfficientNet-B0 passe de **0,633 à 0,732**, **identique sur sites vus (0,732) et 9 sites jamais vus (0,732)**. La baisse initiale vient donc avant tout du *domain shift* (gros plans D-Fire vs vues grand angle lointaines FIgLib). |
 | **Réduction des fausses alertes** | Sur **98,6 heures** d'images sans feu, une règle de persistance de **N images consécutives** fait chuter les fausses alertes d'EfficientNet-B0 (graine 2) de **15,5 à 2,8 FA/h (÷ 5,5)** à N = 5. Dès **N = 2**, les fausses alertes sont divisées par 2 tout en conservant **56,7 %** de détection (contre 57,3 % à N = 1). |
-| **Limites terrain identifiées** | Sensibilité très dégradée sur les caméras monochromes (`mobo-m`, rappel **0,05**), de nuit (**0,09**) et le matin par brume (**0,17**), ainsi qu'en présence de nuages bas ou de salissures sur le dôme optique. |
+| **Limites terrain identifiées** | Au seuil 0,5, rappel très faible sur les caméras monochromes (`mobo-m`, **0,05**), de nuit (**0,09**, 5 séquences) et le matin (**0,17**). Les fausses alertes viennent surtout des nuages bas, de la brume et des salissures du dôme optique. |
 
 ---
 
@@ -56,8 +56,8 @@ Le projet a été mené de bout en bout selon un protocole reproductible :
 1. **Audit et préparation sans fuite** des images D-Fire.
 2. **Comparaison équitable** d'un CNN simple entraîné de zéro face à trois architectures pré-entraînées sur ImageNet, chacune évaluée sur **3 graines aléatoires**.
 3. **Analyse des erreurs et explicabilité** (erreurs communes, cartes Grad-CAM, réentraînement pondéré sur négatifs difficiles).
-4. **Évaluation opérationnelle sur séquences réelles FIgLib** : délai de détection, plus petite fumée repérable et règle de persistance temporelle.
-5. **Étude de robustesse hors domaine** : transfert D-Fire → FIgLib sur 84 caméras, expérience par sites vus vs inédits, et diagnostic des conditions limites.
+4. **Évaluation opérationnelle sur séquences réelles FIgLib**, avec le délai de détection, la plus petite fumée repérable et une règle de persistance temporelle.
+5. **Étude de robustesse hors domaine**, avec le transfert D-Fire → FIgLib sur 84 caméras, une expérience sites vus contre sites inédits et un diagnostic des conditions limites.
 
 ---
 
@@ -65,16 +65,16 @@ Le projet a été mené de bout en bout selon un protocole reproductible :
 
 | Jeu de données | Contenu utilisé | Rôle dans le projet | Source |
 |---|---|---|---|
-| **D-Fire** [1] | **21 527 images** annotées (48,9 % avec fumée : 5 867 fumée seule, 4 658 feu + fumée, 1 164 feu seul, 9 838 négatifs incluant des distracteurs visuels) | Entraînement, validation et test standard | [github.com/gaiasd/DFireDataset](https://github.com/gaiasd/DFireDataset) |
-| **FIgLib (HPWREN)** [2] | **150 séquences** (1 image/min, ±40 min autour de l'éclosion `t = 0`), **84 caméras fixes** sur **30 sites** (**11 733 images** : 5 803 avant éclosion, 5 930 après) | Détection précoce, fausses alertes et test hors domaine | [hpwren.ucsd.edu/FIgLib](https://www.hpwren.ucsd.edu/FIgLib/) *(crédit : HPWREN, https://www.hpwren.ucsd.edu/)* |
+| **D-Fire** [1] | **21 527 images** annotées (5 867 fumée seule, 4 658 feu et fumée, 1 164 feu seul, 9 838 négatifs incluant des distracteurs visuels, soit 48,9 % avec fumée) | Entraînement, validation et test standard | [github.com/gaiasd/DFireDataset](https://github.com/gaiasd/DFireDataset) |
+| **FIgLib (HPWREN)** [2] | **150 séquences** (1 image/min, ±40 min autour de l'éclosion `t = 0`), **84 caméras fixes** sur **30 sites** (**11 733 images**, dont 5 803 avant éclosion et 5 930 après) | Détection précoce, fausses alertes et test hors domaine | [hpwren.ucsd.edu/FIgLib](https://www.hpwren.ucsd.edu/FIgLib/) *(crédit HPWREN, https://www.hpwren.ucsd.edu/)* |
 
 ### Protocole anti-fuite sur D-Fire (`src/audit_dfire.py`, `src/prepare_dfire.py`)
 
 L'audit de D-Fire a confirmé **0 image corrompue** et **0 doublon exact**, mais mis en évidence 3 366 résolutions différentes et trois sources (`WEB`, `AoF`, `PublicDataset`), dont des extraits vidéo (`AoF`) contenant des images consécutives quasi identiques. Comme D-Fire ne fournit pas d'identifiant de caméra et que les numéros d'images sont ordonnés par catégorie :
-- **Test (4 306 images)** : split officiel contigu de D-Fire conservé intact.
-- **Validation (2 600 images)** : ~15 % du train tirés par **tranches contiguës de 100 images** par source, avec choix de graine équilibrant la proportion de fumée.
-- **Tampon anti-fuite (470 images retirées)** : 10 images écartées de chaque côté de chaque tranche de validation afin d'empêcher des images vidéo voisines de fuiter entre train et validation.
-- **Train (14 151 images)** : images restantes.
+- **Test (4 306 images)**, split officiel contigu de D-Fire conservé intact.
+- **Validation (2 600 images)**, environ 15 % du train tirés par **tranches contiguës de 100 images** par source, avec choix de graine équilibrant la proportion de fumée.
+- **Tampon anti-fuite (470 images retirées)**, 10 images écartées de chaque côté de chaque tranche de validation afin d'empêcher des images vidéo voisines de fuiter entre train et validation.
+- **Train (14 151 images)**, formé des images restantes.
 
 | Split | Sans fumée (0) | Fumée (1) | Total | % fumée |
 |---|---:|---:|---:|---:|
@@ -95,7 +95,11 @@ Toutes les images sont redimensionnées en **224 × 224** et normalisées (stati
 | **ResNet50** [5] | ImageNet | 23,51 M | 2,64 ms / img | 3 graines (`42, 1, 2`), 15 ép. max, patience 4 |
 | **EfficientNet-B0** [3] | ImageNet | **4,01 M** | 1,41 ms / img | 3 graines (`42, 1, 2`), 15 ép. max, patience 4 |
 
-Pour les trois réseaux pré-entraînés, l'affinage s'effectue en **deux temps** : la tête de classification est d'abord entraînée seule pendant 1 époque (`freeze-epochs = 1`, `lr = 1e-3`), puis l'ensemble du réseau est affiné avec un taux d'apprentissage 10× plus faible pour le backbone (`lr-backbone = 1e-4`), optimiseur AdamW et scheduler cosinus. Le meilleur checkpoint est retenu selon l'**Average Precision (AP)** de validation.
+*Les temps d'inférence sont des moyennes sur les graines disponibles. La première mesure de chaque architecture (graine 42) inclut un temps de chauffe du GPU (par exemple 1,54 ms puis 0,65 ms pour MobileNetV3). Ces valeurs donnent un ordre de grandeur, pas un classement fin.*
+
+Pour les trois réseaux pré-entraînés, l'affinage s'effectue en **deux temps**. La tête de classification est d'abord entraînée seule pendant 1 époque (`freeze-epochs = 1`, `lr = 1e-3`), puis l'ensemble du réseau est affiné avec un taux d'apprentissage 10× plus faible pour le backbone (`lr-backbone = 1e-4`), optimiseur AdamW et scheduler cosinus. Le meilleur checkpoint est retenu selon l'**Average Precision (AP)** de validation.
+
+Les 10 entraînements ont été lancés sur un GPU Tesla T4 de Kaggle (notebooks `phase3*`, `phase4*` et `phase5*`), avec le code de `src/` et la version redimensionnée de D-Fire produite par `src/resize_dfire.py`. Les sorties de ces notebooks contiennent les journaux complets et les métriques de test de chaque run.
 
 ---
 
@@ -111,7 +115,7 @@ Pour les trois réseaux pré-entraînés, l'affinage s'effectue en **deux temps*
 
 | Modèle | Graines | Précision | Rappel | F1 | AP | ROC-AUC | FN | FP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| CNN simple | 1 | 0,821 | 0,831 | 0,826 | 0,880 | 0,901 | 352 | 376 |
+| CNN simple | 1 | 0,821 | 0,831 | 0,826 | 0,880 | 0,900 | 352 | 376 |
 | MobileNetV3 | 3 | 0,921 ± 0,031 | 0,927 ± 0,006 | 0,924 ± 0,015 | 0,970 ± 0,008 | 0,975 ± 0,009 | 152 ± 13 | 167 ± 72 |
 | ResNet50 | 3 | 0,930 ± 0,026 | 0,936 ± 0,011 | 0,933 ± 0,017 | 0,976 ± 0,008 | 0,979 ± 0,006 | 134 ± 23 | 147 ± 59 |
 | **EfficientNet-B0** | **3** | **0,943 ± 0,004** | **0,941 ± 0,008** | **0,942 ± 0,002** | **0,978 ± 0,001** | **0,981 ± 0,001** | **123 ± 16** | **119 ± 10** |
@@ -127,19 +131,21 @@ Pour les trois réseaux pré-entraînés, l'affinage s'effectue en **deux temps*
 
 ### 5.2 Analyse des erreurs, Grad-CAM et négatifs difficiles
 
-L'analyse des 9 exécutions pré-entraînées (`notebooks/phase6_*.ipynb`, `results/phase6/`) identifie un noyau dur d'erreurs systématiques : **27 fumées manquées par les 9 runs** (FN communs) et **38 images sans fumée classées positives par les 9 runs** (FP communs), majoritairement dues aux nuages, à la brume, à la poussière ou aux scènes contenant des flammes sans fumée.
+L'analyse des 9 exécutions pré-entraînées (`notebooks/phase6_*.ipynb`, `results/phase6/`) identifie un noyau dur d'erreurs systématiques, avec **27 fumées manquées par les 9 runs** (FN communs) et **38 images sans fumée classées positives par les 9 runs** (FP communs). L'examen visuel d'un échantillon de ces erreurs montre, côté FN, des scènes nocturnes très sombres et des fumées peu contrastées, proches des nuages ou de la brume. Côté FP, on trouve des sources lumineuses intenses, des effets atmosphériques et des scènes avec flammes visibles. Sur les images sans fumée du test, le taux de fausses alertes d'EfficientNet-B0 (graine 42) est de 22,3 % en présence de feu annoté, contre 3,1 % sans feu.
 
 Les cartes **Grad-CAM** comparant EfficientNet-B0, MobileNetV3 et ResNet50 sur 4 cas difficiles (`WEB11524.jpg`, `WEB11742.jpg`, `AoF08117.jpg`, `AoF08119.jpg`) montrent que les architectures activent parfois des régions du ciel, de l'horizon ou des flammes voisines ([`results/phase6/comparaison_gradcam_3_modeles.png`](results/phase6/comparaison_gradcam_3_modeles.png)).
 
-Deux expériences de sur-échantillonnage des négatifs difficiles ont été testées sur EfficientNet-B0 (test D-Fire, 4 306 images, seuil 0,5) :
+Deux expériences de sur-échantillonnage de négatifs difficiles **du jeu d'entraînement** ont été testées sur EfficientNet-B0 (graine 42, évaluation sur le test D-Fire, 4 306 images, seuil 0,5) :
+- **×2**, poids 2 pour les 913 images d'entraînement avec feu mais sans fumée
+- **×3**, poids 3 pour les 38 faux positifs du modèle initial sur l'entraînement, sans feu ni fumée annotés (ces 38 images ne sont pas les 38 FP communs du test cités plus haut).
 
 | Modèle (EfficientNet-B0) | TN | FP | FN | TP | Précision | Rappel | F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Initial (graine 42) | 2 113 | **112** | 140 | 1 941 | **0,9454** | 0,9327 | 0,9390 |
-| Hard Negatives ×2 | 2 111 | 114 | 123 | 1 958 | 0,9450 | 0,9409 | **0,9429** |
-| Hard Negatives ×3 (38 cas ciblés) | 2 096 | 129 | **121** | **1 960** | 0,9382 | **0,9419** | 0,9400 |
+| Négatifs difficiles ×2 (913 images avec feu) | 2 111 | 114 | 123 | 1 958 | 0,9450 | 0,9409 | **0,9429** |
+| Négatifs difficiles ×3 (38 faux positifs du train) | 2 096 | 129 | **121** | **1 960** | 0,9382 | **0,9419** | 0,9400 |
 
-La pondération réduit les faux négatifs (-17 à -19 FN), mais ne diminue pas les faux positifs au seuil fixe 0,5 : la réduction des fausses alertes nécessite un traitement temporel dédié (section 5.4).
+La pondération réduit les faux négatifs (-17 à -19 FN), mais ne diminue pas les faux positifs au seuil fixe 0,5 (+2 et +17 FP). Chaque variante n'a été entraînée qu'avec une graine, et ces écarts sont du même ordre que la variabilité entre graines (écart-type de 16 FN pour EfficientNet-B0), ils ne sont donc pas concluants. La réduction des fausses alertes passe plutôt par un traitement temporel (section 5.4).
 
 ---
 
@@ -155,10 +161,10 @@ Sur **150 séquences FIgLib** (`src/inference_figlib.py`, `notebooks/phase7_figl
 | ResNet50 (graine 42) | 112 / 150 | 74,7 % | 364 s | 0 s | 90 (60,0 %) |
 | MobileNetV3 (graine 42) | 113 / 150 | 75,3 % | 316 s | 0 s | 90 (60,0 %) |
 
-*Note : un délai médian de `0 s` s'explique en partie par des modèles déjà au-dessus du seuil avant l'éclosion (taux élevé de fausses alertes pré-éclosion). Augmenter le seuil seul (tests à `0,6`, `0,7`, `0,8` dans `results/phase7_thr*/`) réduit les fausses alertes pré-éclosion (jusqu'à 16,7 % pour EfficientNet-B0 s42 à 0,8), mais abaisse le taux de détection à 40,0 % et allonge le délai moyen à 779 s.*
+*Un délai médian de `0 s` s'explique en partie par des modèles déjà au-dessus du seuil avant l'éclosion (taux élevé de fausses alertes pré-éclosion). Augmenter le seuil seul (tests à `0,6`, `0,7`, `0,8` dans `results/phase7_thr*/`) réduit les fausses alertes pré-éclosion (jusqu'à 16,7 % pour EfficientNet-B0 s42 à 0,8), mais abaisse le taux de détection à 40,0 % et allonge le délai moyen à 779 s.*
 
-**Plus petite fumée repérable (`notebooks/phase7_smallest_smoke.ipynb`, `results/phase7_smoke_size/`) :**  
-Sur **309 images FIgLib** disposant de boîtes englobantes annotées (seuil 0,5), les plus petits panaches détectés occupent **0,020 % à 0,028 %** de la surface totale de l'image (surface médiane des fumées détectées : **0,40 % à 0,43 %**).
+**Plus petite fumée repérable** (`notebooks/phase7_smallest_smoke.ipynb`, `results/phase7_smoke_size/`)  
+Sur **309 images FIgLib** disposant de boîtes englobantes annotées (seuil 0,5), les plus petits panaches détectés occupent **0,020 % à 0,028 %** de la surface totale de l'image (surface médiane des fumées détectées de **0,40 % à 0,43 %**).
 
 ---
 
@@ -178,7 +184,9 @@ Pour limiter les alertes intempestives sans recourir à un seuil trop strict, un
 | MobileNetV3 (graine 42) | 25,9 | 12,4 | 7,9 | 4,6 | ÷ 5,6 | 75,3 % → 69,3 % |
 | ResNet50 (graine 42) | 28,4 | 13,7 | 8,7 | 5,1 | ÷ 5,6 | 74,7 % → 68,7 % |
 
-La règle de persistance est très efficace : **N = 2** divise les fausses alertes par 2 pour un impact minimal sur le taux de détection d'EfficientNet-B0 (graine 2), tandis que **N = 5** les divise par plus de 5,5 au prix d'un délai supplémentaire de quelques minutes.
+**N = 2** divise les fausses alertes par heure par 2 pour un impact minimal sur le taux de détection d'EfficientNet-B0 (graine 2), tandis que **N = 5** les divise par 5,5 au prix d'un délai supplémentaire de quelques minutes.
+
+*Cette mesure a ses limites. Le compteur repart à zéro après chaque alerte, si bien qu'une longue suite d'images positives produit environ une alerte toutes les N images, et une partie de la réduction est donc mécanique. Mesurée par séquence, la part de séquences avec au moins une fausse alerte avant éclosion baisse moins (EfficientNet-B0 graine 2, 35,3 % à N = 1, 33,3 % à N = 2, 30,0 % à N = 5). Enfin, la graine 2 et N = 2 ont été retenus comme meilleure configuration sur ces mêmes 150 séquences.*
 
 ---
 
@@ -200,8 +208,8 @@ Les 10 modèles entraînés sur D-Fire ont été évalués sans aucune adaptatio
 | ResNet50 (3 graines) | 0,976 ± 0,008 | **0,610 ± 0,016** | **−0,365** | 0,933 ± 0,017 | 0,487 ± 0,048 | −0,446 |
 | EfficientNet-B0 (3 graines) | 0,978 ± 0,001 | 0,607 ± 0,011 | −0,372 | 0,942 ± 0,002 | 0,464 ± 0,043 | −0,478 |
 
-**2. Séparation *domain shift* vs caméras jamais vues :**  
-Pour déterminer si cette perte de ~37 points d'AP provient de la nouveauté des caméras ou du changement de domaine visuel, `efficientnet_b0_seed42` a été affiné 4 époques sur **21 sites FIgLib** (6 675 images) puis évalué sur des séquences inédites des sites vus et sur **9 sites totalement absents de l'entraînement** (`mg`, `ml`, `mpo`, `rm`, `sdsc`, `stgo`, `syp`, `wc`, `wilson` — 3 328 images) :
+**2. Séparation *domain shift* vs caméras jamais vues**  
+Pour déterminer si cette perte de ~37 points d'AP provient de la nouveauté des caméras ou du changement de domaine visuel, `efficientnet_b0_seed42` a été affiné pendant 4 époques sur **21 sites FIgLib** (6 675 images, checkpoint retenu à l'époque 1, meilleure AP sur la validation des sites vus) puis évalué sur des séquences inédites des sites vus et sur **9 sites totalement absents de l'entraînement** (`mg`, `ml`, `mpo`, `rm`, `sdsc`, `stgo`, `syp`, `wc`, `wilson` — 3 328 images) :
 
 | Régime d'évaluation (EfficientNet-B0 graine 42, seuil 0,5) | AP | ROC-AUC | F1 | Précision | Rappel |
 |---|---:|---:|---:|---:|---:|
@@ -210,17 +218,19 @@ Pour déterminer si cette perte de ~37 points d'AP provient de la nouveauté des
 | Affiné FIgLib (21 sites) → séquences inédites sur **sites vus** | **0,732** | 0,669 | 0,596 | 0,674 | 0,535 |
 | Affiné FIgLib (21 sites) → **9 sites jamais vus** | **0,732** | **0,698** | **0,652** | 0,619 | 0,688 |
 
-Un court fine-tuning fait gagner **+9,9 points d'AP** et **+16,5 points de F1** sur les 9 sites inédits, avec une **AP strictement identique entre sites vus et sites jamais vus (0,732)**. Le facteur limitant est donc bien le **décalage de domaine** (gros plans D-Fire contre panoramas montagneux grand angle FIgLib), et non un surapprentissage au décor d'une caméra donnée.
+Un court fine-tuning fait gagner **+9,8 points d'AP** et **+16,4 points de F1** sur les 9 sites inédits, avec une **AP identique entre sites vus et sites jamais vus (0,732, soit 0,7319 contre 0,7316)**. Les séquences des sites vus servent aussi à choisir le checkpoint, ce qui avantage légèrement leur score. L'AP des sites inédits, elle, n'est pas biaisée, ce qui renforce la conclusion. Le facteur limitant est donc bien le **décalage de domaine** (gros plans D-Fire contre panoramas montagneux grand angle FIgLib), et non un surapprentissage au décor d'une caméra donnée.
 
 **3. Limites terrain identifiées (EfficientNet-B0 graine 42, seuil 0,5) :**
 
 | Condition (FIgLib) | Séquences | Rappel | Observations |
 |---|---:|---:|---|
 | Journée (11 h–17 h) | 121 | 0,43 | Meilleure plage opérationnelle (AP = 0,639) |
-| Matin avec brume (5 h–11 h) | 39 | **0,17** | Brume matinale et soleil rasant (AP = 0,398) |
-| Nuit (21 h–5 h) | 5 | **0,09** | Quasi aucune fausse alerte, mais texture de fumée invisible |
+| Matin avec brume (5 h–11 h) | 39 | **0,17** | Tranche horaire du matin, brume et soleil rasant non mesurés directement (AP = 0,398) |
+| Nuit (21 h–5 h) | 5 | **0,09** | Aucune fausse alerte, AP = 0,846 sur peu d'images, scores restant sous le seuil |
 | Caméras couleur (`mobo-c`) | 134 | 0,38 | — |
-| Caméras noir et blanc (`mobo-m`) | 10 | **0,05** | Modèles entraînés uniquement sur images RGB |
+| Caméras noir et blanc (`mobo-m`) | 10 | **0,05** | Modèles entraînés sur images couleur, AP = 0,645, scores restant sous le seuil |
+
+Les groupes nuit et noir et blanc sont petits (valeurs indicatives). Leur AP reste correcte alors que le rappel s'effondre au seuil 0,5. Le problème tient donc surtout à des probabilités mal calibrées, d'où l'intérêt de calibrer le seuil sur le domaine cible. La tranche 17 h–21 h (17 séquences) a aussi un rappel faible (0,15). Enfin, toutes les images FIgLib postérieures à l'éclosion sont étiquetées « fumée », même lorsque le panache n'est pas encore visible, ce qui pénalise l'AP et le rappel mesurés.
 
 Les exemples d'erreurs visuelles sont disponibles dans [`results/phase9/error_examples_figlib.png`](results/phase9/error_examples_figlib.png) et [`results/phase9/limits_analysis.png`](results/phase9/limits_analysis.png).
 
@@ -228,9 +238,9 @@ Les exemples d'erreurs visuelles sont disponibles dans [`results/phase9/error_ex
 
 ## Discussion et pistes d'amélioration
 
-- **Adapter les données au domaine cible** : inclure dès l'entraînement des images de caméras de surveillance grand angle, en niveaux de gris, de nuit et par brume matinale.
+- **Adapter les données au domaine cible** en incluant dès l'entraînement des images de caméras de surveillance grand angle, en niveaux de gris, de nuit et par brume matinale.
 - **Calibrer les probabilités et le seuil sur le domaine cible** (*temperature scaling* ou validation sur séquences de surveillance) afin de fiabiliser le transfert du seuil.
-- **Exploiter la fixité des caméras** : soustraction de fond, différences temporelles entre images successives ou architectures spatio-temporelles (type SmokeyNet [2]) pour distinguer un panache qui s'élève d'un nuage stationnaire ou d'une salissure du dôme.
+- **Exploiter la fixité des caméras** par soustraction de fond, différences temporelles entre images successives ou architectures spatio-temporelles (type SmokeyNet [2]) pour distinguer un panache qui s'élève d'un nuage stationnaire ou d'une salissure du dôme.
 
 ---
 
@@ -260,6 +270,10 @@ smoke-detection-ulaval/
 │   └── phase9_robustness.py           # Benchmark inter-jeux, split par sites et limites terrain
 ├── notebooks/                         # Notebooks d'analyse et d'expérimentation
 │   ├── phase2_verification_pipeline.ipynb
+│   ├── phase3-4_resnet50_efficientnet_cnn_simple_seed42.ipynb  # Kaggle, graine 42 (CNN simple 30 époques)
+│   ├── phase3_baseline_cnn_simple_15_epoques.ipynb             # Kaggle, premier essai du CNN simple (remplacé)
+│   ├── phase4_mobilenet_v3_seed42.ipynb                        # Kaggle, graine 42
+│   ├── phase5_graines_1_2.ipynb                                # Kaggle, graines 1 et 2 (6 runs)
 │   ├── phase6_analyse_erreurs.ipynb
 │   ├── phase6_experience_correction.ipynb
 │   ├── phase6_experience_correction_2.ipynb
@@ -268,7 +282,7 @@ smoke-detection-ulaval/
 │   ├── phase8_false_alarms.ipynb
 │   └── phase9_robustness.ipynb
 └── results/                           # Checkpoints (best.pt), métriques et figures
-    ├── simple_cnn_seed42/             # Baseline (30 époques)
+    ├── simple_cnn_seed42/             # Baseline (30 époques max., arrêt à 29)
     ├── mobilenet_v3_seed{1,2,42}/     # 3 graines MobileNetV3
     ├── resnet50_seed{1,2,42}/         # 3 graines ResNet50
     ├── efficientnet_b0_seed{1,2,42}/  # 3 graines EfficientNet-B0
@@ -280,7 +294,7 @@ smoke-detection-ulaval/
     └── phase9/                        # Transfert D-Fire → FIgLib, sites inédits et limites
 ```
 
-*(Le dossier `data/` contenant les ~16 Go d'images brutes D-Fire et FIgLib est exclu du dépôt via `.gitignore`.)*
+*(Le dossier `data/` contenant les images brutes D-Fire et FIgLib est exclu du dépôt via `.gitignore`.)*
 
 ---
 
@@ -299,7 +313,7 @@ pip install -r requirements.txt
 
 ### 2. Préparation des données D-Fire
 
-Télécharger [D-Fire](https://github.com/gaiasd/DFireDataset) dans `data/raw/dfire_full/`, puis lancer :
+Télécharger [D-Fire](https://github.com/gaiasd/DFireDataset) de sorte que ses dossiers `train/` et `test/` se trouvent dans `data/raw/dfire_full/dataset/D-Fire/`, puis lancer :
 
 ```bash
 python -m src.audit_dfire      # Audit des images et classes
@@ -326,7 +340,7 @@ Les checkpoints entraînés (`results/*/best.pt`) sont inclus dans le dépôt, c
 
 ```bash
 # Phase 9 : téléchargement des 150 séquences FIgLib + évaluation des 10 runs + split par sites
-python -m src.phase9_robustness --download
+python -m src.phase9_robustness --download --run-site-split
 ```
 
 ### 5. Régénération des figures et compilation de l'affiche A1
@@ -341,7 +355,7 @@ cd affiche && latexmk -pdf affiche.tex
 ## Références
 
 1. P. V. A. de Venâncio, A. C. Lisboa et A. V. Barbosa (2022). *An automatic fire detection system based on deep convolutional neural networks for low-power, resource-constrained devices (D-Fire)*. Neural Computing and Applications, 34, 15349–15368.
-2. A. Dewangan, Y. Pande, H.-W. Braun, F. Vernon, I. Perez, I. Altintas, G. W. Cottrell et M. H. Nguyen (2022). *FIgLib & SmokeyNet: Dataset and Deep Learning Model for Real-Time Wildland Fire Smoke Detection*. Remote Sensing, 14(4), 1007. Données caméras : [HPWREN (UC San Diego)](https://www.hpwren.ucsd.edu/).
+2. A. Dewangan, Y. Pande, H.-W. Braun, F. Vernon, I. Perez, I. Altintas, G. W. Cottrell et M. H. Nguyen (2022). *FIgLib & SmokeyNet: Dataset and Deep Learning Model for Real-Time Wildland Fire Smoke Detection*. Remote Sensing, 14(4), 1007. Images fournies par [HPWREN (UC San Diego)](https://www.hpwren.ucsd.edu/).
 3. M. Tan et Q. V. Le (2019). *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks*. ICML.
 4. A. Howard *et al.* (2019). *Searching for MobileNetV3*. ICCV.
 5. K. He, X. Zhang, S. Ren et J. Sun (2016). *Deep Residual Learning for Image Recognition*. CVPR.
